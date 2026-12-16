@@ -1,0 +1,327 @@
+// ==========================================
+// HealthCheckDetails.jsx
+// ==========================================
+// Extracted from ~103 inline style={{...}} props (B9 remediation). Class
+// names are scoped with an hcd- prefix since these are specific to this
+// component's layout, not general-purpose utilities.
+@use './tokens' as *;
+@use './mixins' as *;
+
+// --- Generic layout helpers (flex row/col + gap), local to this component ---
+.hcd-row {
+    display: flex;
+    align-items: center;
+}
+
+.hcd-row-start {
+    display: flex;
+    align-items: flex-start;
+}
+
+.hcd-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.hcd-wrap { flex-wrap: wrap; }
+.hcd-justify-between { justify-content: space-between; }
+.hcd-flex-1 { flex: 1; min-width: 0; }
+.hcd-shrink-0 { flex-shrink: 0; }
+.hcd-m0 { margin: 0; }
+.hcd-mt-1r { margin-top: $space-4; }
+.hcd-mb-4 { margin: 0 0 $space-4 0; }
+
+// Compound (.md-card.hcd-xxx) selectors below are deliberate, not
+// stylistic: @use partials compile before the rest of index.scss (a hard
+// Sass ordering rule), so a lone-class override here would lose the
+// cascade tie against a same-specificity .md-card rule declared later in
+// the file. The compound selector's higher specificity wins regardless
+// of source order -- verify with a compiled-CSS check if you touch these.
+.md-card.hcd-card-pad { padding: $space-6; }
+
+.hcd-gap-xs { gap: 0.4rem; }
+.hcd-gap-sm { gap: $space-2; }
+.hcd-gap-md { gap: $space-3; }
+.hcd-gap-lg { gap: $space-4; }
+.hcd-gap-xl { gap: $space-5; }
+
+.hcd-text-muted {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-outline);
+}
+
+.hcd-text-error {
+    color: var(--md-sys-color-error);
+}
+
+.hcd-text-success {
+    color: var(--md-sys-color-success);
+}
+
+.hcd-static-check-row {
+    padding: $space-2 $space-3;
+    @include striped-rows;
+}
+
+.hcd-empty-success {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    color: var(--md-sys-color-success);
+}
+
+// --- SeverityBadge ---
+// Now the shared Badge component (variant="solid" size="xs"); see
+// frontend/src/components/Badge.jsx and .badge-solid* in index.scss.
+
+// --- SuppressionLabel ---
+.hcd-suppression-label {
+    font-size: 0.72rem;
+    color: var(--md-sys-color-outline);
+    font-style: italic;
+}
+
+// --- Small/extra-small compact buttons (reused across cards) ---
+// Compound with .md-button: its own font-size/padding would otherwise win
+// the cascade tie (see note above on .md-card compounds -- same cause).
+.md-button.hcd-btn-sm { font-size: 0.8rem; padding: 0.3rem 0.9rem; }
+.md-button.hcd-btn-xs { font-size: 0.78rem; padding: 0.25rem 0.75rem; }
+
+// --- AcknowledgeForm ---
+.hcd-ack-form {
+    margin-top: $space-3;
+    padding: $space-3;
+    background-color: var(--md-sys-color-surface-variant);
+    border-radius: $radius-container;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+}
+.hcd-ack-form__label {
+    font-size: 0.8rem;
+    color: var(--md-sys-color-outline);
+}
+
+// --- ConsoleErrorCard ---
+.hcd-error-card {
+    border-radius: $radius-container;
+    padding: $space-4;
+    overflow: hidden;
+}
+.hcd-error-card--muted { opacity: 0.75; }
+.hcd-error-card--critical { background-color: var(--md-sys-color-error-container); border-left: 4px solid var(--md-sys-color-error); }
+.hcd-error-card--warning { background-color: var(--md-sys-color-warning-container); border-left: 4px solid var(--md-sys-color-warning); }
+.hcd-error-card--ignored { background-color: var(--md-sys-color-surface-dim); border-left: 4px solid var(--md-sys-color-outline-variant); }
+
+.hcd-error-card__message {
+    font-family: monospace;
+    font-weight: bold;
+    color: var(--md-sys-color-on-surface-variant);
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+.hcd-error-card__message--critical { color: var(--md-sys-color-error); }
+.hcd-error-card__message--warning { color: var(--md-sys-color-warning); }
+
+.hcd-error-card__location {
+    margin-top: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--md-sys-color-outline);
+    font-family: monospace;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+}
+.hcd-error-card__id {
+    margin-top: 0.25rem;
+    font-size: 0.72rem;
+    color: var(--md-sys-color-outline);
+    font-family: monospace;
+}
+.hcd-error-card__suppression-wrap { margin-top: 0.35rem; }
+.hcd-error-card__local-error {
+    margin-top: $space-2;
+    font-size: 0.8rem;
+    color: var(--md-sys-color-error);
+}
+
+// --- AssetIssuesSection ---
+.hcd-asset-issue-heading {
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: $space-2;
+    color: var(--md-sys-color-error);
+}
+.hcd-asset-issue-item {
+    font-size: 0.8rem;
+    font-family: monospace;
+    padding: $space-2 $space-3;
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+    border-radius: $radius-container;
+    word-break: break-all;
+}
+
+// --- ConsoleErrorsSection ---
+.hcd-count { font-weight: 600; font-size: 0.875rem; }
+.hcd-count--critical { color: var(--md-sys-color-error); }
+.hcd-count--warning { color: var(--md-sys-color-warning); }
+.hcd-count--ignored { color: var(--md-sys-color-outline); }
+
+.hcd-ignored-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--md-sys-color-outline);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem 0;
+    margin-bottom: 0;
+}
+.hcd-ignored-toggle--open { margin-bottom: $space-3; }
+.hcd-ignored-toggle__icon {
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+    transform: rotate(0deg);
+}
+.hcd-ignored-toggle__icon--open { transform: rotate(90deg); }
+
+// --- Main component: page shell ---
+.hcd-page-pad { padding-bottom: $space-12; }
+.hcd-loading { padding: $space-8; text-align: center; }
+.hcd-loading__subtext { margin-top: $space-4; color: var(--md-sys-color-outline); }
+.md-card.hcd-fetch-error-card { padding: $space-8; margin: $space-8 auto; max-width: 600px; }
+
+.hcd-domain-link { color: var(--md-sys-color-primary); font-weight: 500; }
+
+// The overall-status badge itself moved out (it's the shared Badge
+// component now, variant="solid" size="lg" -- see
+// frontend/src/components/Badge.jsx and .badge-solid* in index.scss). The
+// explanation banner below is a separate element one level down the page
+// and stays exactly as it was, on its own statusModifier() classes
+// (HealthCheckDetails/statusModifier.js) -- the two intentionally use
+// different modifier logic for the same overall_status, see that file.
+.md-card.hcd-explain-card {
+    padding: 1.25rem $space-6;
+    background-color: var(--md-sys-color-surface-variant);
+}
+.md-card.hcd-explain-card--healthy { border-left: 5px solid var(--md-sys-color-success); }
+.md-card.hcd-explain-card--critical { border-left: 5px solid var(--md-sys-color-error); }
+.md-card.hcd-explain-card--degraded { border-left: 5px solid var(--md-sys-color-warning); }
+.md-card.hcd-explain-card--notice { border-left: 5px solid var(--md-sys-color-info); }
+.hcd-explain-card__header { display: flex; align-items: center; gap: $space-2; margin-bottom: $space-2; }
+.hcd-explain-card__icon--healthy { color: var(--md-sys-color-success); }
+.hcd-explain-card__icon--critical { color: var(--md-sys-color-error); }
+.hcd-explain-card__icon--degraded { color: var(--md-sys-color-warning); }
+.hcd-explain-card__icon--notice { color: var(--md-sys-color-primary); }
+.hcd-explain-card__title { font-size: 1rem; }
+.hcd-explain-card__list {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.9rem;
+}
+.hcd-explain-card__list-item { margin-bottom: 0.25rem; }
+.hcd-explain-card__text {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+// --- Screenshot panels (captured + visual diff) ---
+.hcd-screenshot-frame {
+    border-radius: $radius-container;
+    overflow: hidden;
+    background-color: var(--md-sys-color-scrim);
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.hcd-screenshot-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: zoom-in;
+}
+.hcd-screenshot-frame__empty { color: color-mix(in srgb, var(--md-sys-color-on-scrim) 65%, transparent); }
+
+// A decided diff carries its decision as a left edge and a tint, not a box.
+.md-card.hcd-diff-card--accepted { border-left: 4px solid var(--md-sys-color-primary); background-color: color-mix(in srgb, var(--md-sys-color-primary) 4%, var(--md-sys-color-surface)); }
+.md-card.hcd-diff-card--rejected { border-left: 4px solid var(--md-sys-color-error); background-color: color-mix(in srgb, var(--md-sys-color-error) 4%, var(--md-sys-color-surface)); }
+.hcd-diff-card__header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: $space-4; margin-bottom: $space-4; }
+.hcd-diff-card__title { display: flex; align-items: center; gap: $space-2; margin: 0; }
+.hcd-diff-card__title--accepted { color: var(--md-sys-color-primary); }
+.hcd-diff-card__title--rejected { color: var(--md-sys-color-error); }
+.hcd-diff-card__subtitle { font-size: 0.875rem; color: var(--md-sys-color-outline); margin: 0.35rem 0 0 0; }
+.hcd-diff-card__actions { display: flex; align-items: center; gap: $space-3; }
+.hcd-diff-card__reject-btn { border-color: var(--md-sys-color-error); color: var(--md-sys-color-error); }
+
+// --- HTTP metrics grid ---
+.md-card.hcd-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: $space-6;
+    padding: $space-6;
+}
+.hcd-metric-label { color: var(--md-sys-color-outline); font-size: 0.875rem; }
+.hcd-metric-value { font-size: 2rem; font-weight: bold; }
+.hcd-metric-value--good { color: var(--md-sys-color-success); }
+.hcd-metric-value--bad { color: var(--md-sys-color-error); }
+.hcd-metric-value--muted { color: var(--md-sys-color-outline); }
+
+// --- Console errors card header ---
+.hcd-console-errors-suppressed-note { font-size: 0.8rem; color: var(--md-sys-color-outline); font-style: italic; }
+
+// A report section (ReportSection.jsx): a one-line summary that opens. A
+// problem opens by default and is edged in the warning colour; a pass stays
+// one line until clicked (review 3.J).
+// Doubled with .md-card, whose padding and flex display would otherwise win
+// and keep a closed section's body on screen.
+.md-card.hcd-section {
+    display: block;
+    padding: 0;
+
+    &--problem { border-left: 3px solid var(--md-sys-color-warning); }
+}
+
+.hcd-section__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    padding: $space-3 $space-4;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+
+    &::before {
+        content: "chevron_right";
+        font-family: "Material Symbols Outlined";
+        font-size: 1.25rem;
+        color: var(--md-sys-color-outline);
+        transition: transform 0.15s ease;
+    }
+
+    &:focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: -2px; }
+}
+
+.hcd-section[open] > .hcd-section__summary::before { transform: rotate(90deg); }
+
+.hcd-section__title {
+    flex: 1;
+    margin: 0;
+    font-size: 1rem;
+}
+
+.hcd-section__verdict {
+    font-size: 0.8rem;
+    color: var(--md-sys-color-success);
+
+    &--problem { color: var(--md-sys-color-warning); font-weight: $font-weight-medium; }
+}
+
+.hcd-section__body { padding: 0 $space-4 $space-4; }

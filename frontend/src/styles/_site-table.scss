@@ -1,0 +1,321 @@
+// The site tables and their toolbars.
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
+
+.site-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.site-table thead tr {
+    background-color: var(--md-sys-color-surface-container);
+}
+
+.site-table th.center,
+.site-table td.center {
+    text-align: center;
+}
+
+.site-table th.right,
+.site-table td.right {
+    text-align: right;
+}
+
+.site-table td.code-cell {
+    font-size: 0.825rem;
+    font-family: monospace;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.site-table-row--imported {
+    opacity: 0.8;
+}
+
+.site-table-row--archived {
+    opacity: 0.7;
+}
+
+.site-table-cell {
+    padding: 0.75rem;
+    vertical-align: top;
+}
+
+.site-table-cell-center {
+    text-align: center;
+}
+
+.site-table-cell-right {
+    text-align: right;
+}
+
+.site-table-col-checkbox {
+    width: 40px;
+    text-align: center;
+}
+
+.site-table-col-center {
+    width: 170px;
+}
+
+.site-table-col-action {
+    width: 110px;
+}
+
+.site-table-code {
+    font-size: 0.825rem;
+    font-family: monospace;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.site-table-path {
+    font-family: monospace;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.75rem;
+    margin-top: 0.2rem;
+}
+
+.site-link {
+    font-size: 0.75rem;
+    color: var(--md-sys-color-primary);
+    text-decoration: none;
+}
+
+.panel-card {
+    background-color: var(--md-sys-color-surface);
+    padding: 1.5rem;
+    border-radius: $radius-container;
+}
+
+.configured-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background-color: var(--md-sys-color-surface);
+    padding: 0.75rem 1rem;
+    border-radius: $radius-container;
+    margin-bottom: 0.75rem;
+}
+
+.configured-search-field {
+    flex: 1 1 18rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.configured-search-icon {
+    color: var(--md-sys-color-outline);
+}
+
+.empty-table-message {
+    text-align: center;
+    padding: 2.5rem;
+    color: var(--md-sys-color-outline);
+}
+
+.md-button-danger {
+    color: var(--md-sys-color-error);
+}
+
+.scan-toolbar-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.site-table-muted,
+.site-table-meta {
+    font-size: 0.75rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.site-table-wrapper {
+    border-radius: $radius-container;
+    overflow-x: auto;
+    background-color: var(--md-sys-color-surface);
+}
+
+.site-table th,
+.site-table td {
+    padding: 0.75rem;
+}
+
+.site-table th {
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.site-table td {
+    vertical-align: top;
+}
+
+.site-table th.site-table-col-center,
+.site-table td.site-table-cell-center {
+    text-align: center;
+}
+
+.site-table th.site-table-col-action,
+.site-table td.site-table-cell-right {
+    text-align: right;
+}
+
+.site-table th.site-table-col-checkbox,
+.site-table td.site-table-cell-center {
+    text-align: center;
+}
+
+.site-table-row--imported,
+.site-table-row--archived {
+    opacity: 0.75;
+}
+
+.site-table-name {
+    font-size: 0.95rem;
+    display: block;
+}
+
+.site-ownership-badge {
+    margin-left: 0.4rem;
+}
+
+.site-table-code,
+.site-table-path {
+    font-size: 0.825rem;
+    font-family: monospace;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.action-button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.action-button-icon {
+    font-size: 1rem;
+}
+
+// Row actions stay on one line, whatever the column width.
+.action-button-group--inline { flex-wrap: nowrap; }
+
+// A square button holding one icon.
+.icon-button {
+    padding: 0.3rem;
+    min-width: 2rem;
+    justify-content: center;
+}
+
+.compact-button {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.75rem;
+}
+
+.compact-disabled {
+    opacity: 0.5;
+}
+
+.site-link:hover {
+    text-decoration: underline;
+}
+
+.configured-table th.center,
+.configured-table td.center {
+    text-align: center;
+}
+
+.configured-table th.right,
+.configured-table td.right {
+    text-align: right;
+}
+
+.compact {
+    margin-bottom: 1rem;
+}
+
+.highlight-label {
+    font-weight: 600;
+}
+
+.form-note {
+    font-size: 0.75rem;
+    color: var(--md-sys-color-outline);
+    margin-top: 0.25rem;
+}
+
+.status-toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.status-toggle-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--md-sys-color-outline);
+}
+
+.status-toggle-group {
+    display: flex;
+    border-radius: $radius-control;
+    background-color: var(--md-sys-color-surface-variant);
+    padding: 0.25rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.status-toggle-pill {
+    padding: 0.375rem 0.875rem;
+    font-size: 0.75rem;
+    min-height: auto;
+    border-radius: $radius-control;
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.status-toggle-pill.active {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+}
+
+.status-toggle-pill.ready.active {
+    background-color: var(--md-sys-color-success-container);
+    color: var(--md-sys-color-on-success-container);
+}
+
+.clone-info-card {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: $radius-container;
+    border-left: 4px solid var(--md-sys-color-info);
+    background-color: var(--md-sys-color-info-container);
+    color: var(--md-sys-color-on-info-container);
+    align-items: flex-start;
+}
+
+.clone-info-card .material-symbols-outlined {
+    color: var(--md-sys-color-info);
+}
+
+.clone-info-text {
+    display: block;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.danger-zone-message {
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+.checkbox-label {
+    cursor: pointer;
+}

@@ -1,0 +1,138 @@
+// Form fields, modals and toasts.
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    // Fields keep the width of what they hold rather than stretching to the
+    // column (the drive's DESIGN_SYSTEM.md, "Size every control to the
+    // content it holds").
+    align-items: flex-start;
+    gap: 0.35rem;
+}
+
+// Related fields side by side where two fit (each column at least 15rem),
+// one column otherwise -- in a narrow card as well as on a phone. Each field
+// still sizes to its content inside its column.
+.form-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    column-gap: 1.5rem;
+}
+
+.form-group label {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+// A text input, textarea or select is a gray line under its text: no fill
+// and no box (the drive's DESIGN_SYSTEM.md, "Underline, not outline"). The
+// line is the outline color, 5.0:1 on the light surface and 5.9:1 on the dark
+// one; keyboard focus is the universal 2px accent ring (_states-and-motion).
+// Width follows the content: 16rem by default, -short for a number or a port,
+// -wide for a URL, a path or a search; a textarea takes its column. A control
+// that must look boxed says so with .form-control--boxed.
+.form-control {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.15rem;
+    min-height: var(--target-min);
+    border: 0;
+    border-bottom: 1px solid var(--md-sys-color-outline);
+    border-radius: $radius-control $radius-control 0 0;
+    background-color: transparent;
+    color: inherit;
+    width: min(100%, 16rem);
+    max-width: 100%;
+    transition: border-color var(--transition);
+}
+
+.form-control:hover {
+    border-bottom-color: var(--md-sys-color-on-surface-variant);
+}
+
+.form-control:focus {
+    border-bottom-color: var(--md-sys-color-primary);
+}
+
+.form-control-short { width: min(100%, 7rem); }
+.form-control-wide { width: min(100%, 32rem); }
+textarea.form-control { width: 100%; }
+
+.form-control--boxed {
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: $radius-control;
+    padding: 0.5rem 0.65rem;
+}
+
+/* Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: color-mix(in srgb, var(--md-sys-color-scrim) 50%, transparent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity var(--transition), visibility var(--transition);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--md-sys-color-surface);
+    border-radius: $radius-container;
+    width: 100%;
+    max-width: 500px;
+    padding: 2rem;
+    box-shadow: var(--md-sys-elevation-3);
+}
+
+/* Toasts */
+.toast-container {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    z-index: 2000;
+}
+
+.toast {
+    background-color: var(--md-sys-color-on-surface);
+    color: var(--md-sys-color-surface);
+    padding: 1rem 1.5rem;
+    border-radius: $radius-container;
+    box-shadow: var(--md-sys-elevation-2);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: toastIn var(--transition) forwards;
+}
+
+// A fade in place: a toast arriving is the news, not its travel.
+@keyframes toastIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+// An inline error under the field it is about, read out as it appears.
+.form-error {
+    margin: $space-1 0 0;
+    font-size: 0.8125rem;
+    color: var(--md-sys-color-error);
+}

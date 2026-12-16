@@ -1,0 +1,244 @@
+// Form grid, the Manage Sites header, scan toolbar, status panel and site groups.
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
+
+/* Form Grid & Column Layouts */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    align-items: start;
+}
+
+.form-group.inline {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.form-group.inline input[type="checkbox"] {
+    width: auto;
+}
+
+.button-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.full-width-button {
+    width: 100%;
+    justify-content: center;
+}
+
+.manage-sites-container {
+    // The page shell sets the width and the gutter, so this page lines up with every other one.
+    padding: 0;
+}
+
+.manage-sites-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    padding-bottom: 1rem;
+}
+
+.manage-sites-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.manage-sites-back {
+    padding: 0.3rem 0.6rem;
+}
+
+.manage-sites-title {
+    margin: 0;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.manage-sites-title-icon {
+    font-size: 1.8rem;
+    color: var(--md-sys-color-primary);
+}
+
+.manage-sites-description {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-outline);
+    margin: 0.25rem 0 0 0;
+}
+
+
+.scan-toolbar-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background-color: var(--md-sys-color-surface);
+    padding: 1rem;
+    border-radius: $radius-container;
+    margin-bottom: 0.75rem;
+}
+
+.scan-toolbar-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.scan-toolbar-field {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.wide-field {
+    flex: 1.5;
+    min-width: 240px;
+}
+
+.scan-toolbar-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.toolbar-action {
+    align-self: flex-end;
+}
+
+.scan-filter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.scan-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 250px;
+}
+
+.scan-filter-icon {
+    color: var(--md-sys-color-outline);
+}
+
+.scan-status-text {
+    font-size: 0.8rem;
+    color: var(--md-sys-color-outline);
+}
+
+.status-panel {
+    text-align: center;
+    padding: 3rem 1rem;
+    background-color: var(--md-sys-color-surface-variant);
+    border-radius: $radius-container;
+}
+
+.status-panel-icon,
+.status-panel-empty-icon {
+    color: var(--md-sys-color-primary);
+}
+
+.status-panel-icon {
+    font-size: 3rem;
+}
+
+.status-panel-empty-icon {
+    font-size: 3.5rem;
+    color: var(--md-sys-color-outline);
+}
+
+.status-panel-copy,
+.status-panel-empty-copy {
+    margin-top: 1rem;
+    color: var(--md-sys-color-outline);
+}
+
+.status-panel-copy {
+    font-size: 0.95rem;
+}
+
+.status-panel-empty-title {
+    margin-top: 0.5rem;
+    margin: 0;
+}
+
+.status-panel-empty-copy {
+    font-size: 0.875rem;
+}
+
+.status-panel-loading {
+    padding: 3rem 1rem;
+}
+
+
+.site-group-card {
+    border-radius: $radius-container;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    background-color: var(--md-sys-color-surface);
+}
+
+.site-group-header {
+    background-color: var(--md-sys-color-surface-variant);
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.site-group-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.site-group-icon {
+    color: var(--md-sys-color-primary);
+    font-size: 1.4rem;
+}
+
+.site-group-title {
+    font-size: 1rem;
+}
+
+.site-group-subtitle {
+    font-size: 0.8rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.site-group-badge {
+    font-size: 0.75rem;
+    text-transform: none;
+}
+
+.site-group-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.site-group-count {
+    font-size: 0.8rem;
+    color: var(--md-sys-color-outline);
+}

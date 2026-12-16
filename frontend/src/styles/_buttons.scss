@@ -1,0 +1,212 @@
+// Buttons and icon buttons.
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
+
+/* Buttons */
+.md-button {
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.875rem;
+    /* Square: a curve means container and a full pill means status here, so
+       a control takes neither. See DESIGN_SYSTEM.md. */
+    border-radius: $radius-control;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+/* Material Symbols default to 24px, which made an icon button taller than
+   the text buttons beside it in the same toolbar. */
+.md-button .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.md-button-primary {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+}
+
+.md-button-primary:hover {
+    filter: brightness(1.15);
+}
+
+.md-button-tonal {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+}
+
+.md-button-tonal:hover {
+    filter: brightness(0.95);
+}
+
+.md-button-outlined {
+    background-color: transparent;
+    border: 1px solid var(--md-sys-color-outline);
+    color: var(--md-sys-color-primary);
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Smaller than the app's general-purpose .md-button: this row is navigation
+   chrome, not a call to action, and six of them at full button size was more
+   visual weight than the header needed. */
+.header-actions .md-button {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.65rem;
+    gap: 0.35rem;
+}
+
+.header-actions .md-button .material-symbols-outlined {
+    font-size: 16px;
+}
+
+.header-action-logout {
+    padding: 0 0.6rem;
+}
+
+/* At phone width the header is icons only: five labelled buttons beside the
+   brand wrapped onto two lines each. The labels stay for screen readers. */
+@media (max-width: 640px) {
+    .app-header {
+        padding: $space-3 $space-4;
+        gap: $space-2;
+    }
+
+    .brand {
+        gap: $space-2;
+        flex-shrink: 0;
+
+        h1 { white-space: nowrap; }
+        .logo-icon { font-size: 1.5rem; }
+    }
+
+    .header-actions {
+        gap: $space-1;
+    }
+
+    .header-actions .md-button {
+        min-width: 32px;
+        height: 32px;
+        padding: 0 $space-2;
+        justify-content: center;
+    }
+
+    .header-action-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+}
+
+/* Square, icon-only, and deliberately quiet: it is a state control sitting
+   among navigation, not a destination -- no border or fill at rest, unlike
+   every other header button, so it doesn't read as one more nav destination. */
+.header-theme-toggle {
+    padding: 0;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    justify-content: center;
+    border-color: transparent;
+    background-color: transparent;
+}
+
+/* The bulb reads as lit when a theme has been chosen and neutral when the
+   machine is still deciding, so the button says which of the three states it
+   is in without a label. */
+.header-theme-toggle.theme-light,
+.header-theme-toggle.theme-dark {
+    color: var(--md-sys-color-warning);
+}
+
+.md-button-outlined:hover {
+    background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+}
+
+.md-button-icon {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: $radius-control;
+    justify-content: center;
+}
+
+.md-button-icon .material-symbols-outlined { font-size: 20px; }
+
+/* Compressed button for the dense row view. Must stay after .md-button,
+   whose padding/radius/font-size it overrides at equal specificity. */
+.btn-micro {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.72rem;
+    min-height: 24px;
+    border-radius: $radius-control;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+}
+
+
+/* Filled destructive button — used for irreversible actions (delete user,
+   confirm delete) so they never read as ordinary outlined buttons. */
+.md-button-error {
+    background-color: var(--md-sys-color-error);
+    color: var(--md-sys-color-on-error);
+}
+
+.md-button-error:hover {
+    filter: brightness(1.1);
+}
+
+/* Compact button size shared by table rows, card headers and toolbars. */
+.md-button-sm,
+.btn-sm {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.7rem;
+    gap: 0.3rem;
+}
+
+.md-button-sm .material-symbols-outlined,
+.btn-sm .material-symbols-outlined {
+    font-size: 16px;
+}
+
+/* Borderless icon-only affordance for inline secondary actions
+   (refresh a panel, dismiss a banner). */
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: $radius-control;
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    cursor: pointer;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.btn-icon:hover {
+    background-color: var(--md-sys-color-surface-variant);
+    color: var(--md-sys-color-on-surface);
+}
+
+.btn-icon:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

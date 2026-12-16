@@ -1,0 +1,75 @@
+// The dashboard notices above Site Cards (CspBrowserCheck.jsx).
+
+@use '../tokens' as *;
+
+/* --------------------------------------------------------- dashboard notices */
+
+// A notice above Site Cards (CspBrowserCheck.jsx): a card on the surface with a
+// 4px left edge in its tone and a tint, never an outline (DESIGN_SYSTEM.md,
+// "Rows and cards"). Anything it lists is a table.
+.dashboard-notice {
+    --notice-tone: var(--md-sys-color-outline);
+    margin: 0 0 $space-3;
+    padding: $space-2 $space-3;
+    border-left: 4px solid var(--notice-tone);
+    border-radius: $radius-container;
+    background: color-mix(in srgb, var(--notice-tone) 6%, var(--md-sys-color-surface));
+
+    h3 { margin: 0; font-size: 0.95rem; }
+}
+
+.dashboard-notice--ok { --notice-tone: var(--md-sys-color-success); }
+.dashboard-notice--warn { --notice-tone: var(--md-sys-color-warning); }
+
+.dashboard-notice-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $space-2;
+}
+
+.dashboard-notice-text {
+    font-size: 0.85rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.notice-dismiss {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: $radius-control;
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    cursor: pointer;
+    transition: var(--transition);
+
+    .material-symbols-outlined { font-size: 18px; }
+
+    &:hover { color: var(--md-sys-color-primary); background: var(--row-hover); }
+}
+
+.notice-table {
+    margin-top: $space-2;
+    font-size: 0.8rem;
+
+    caption {
+        text-align: left;
+        font-weight: $font-weight-semibold;
+        padding-bottom: $space-1;
+    }
+
+    th, td { padding: 0.35rem 0.6rem; vertical-align: top; }
+    th { background: var(--md-sys-color-surface-container); }
+}
+
+.notice-table-sub {
+    font-family: $font-family-mono;
+    font-size: $pill-font-min;
+    color: var(--md-sys-color-outline);
+}
+

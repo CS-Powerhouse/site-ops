@@ -1,0 +1,44 @@
+// ==========================================
+// SCSS Mixins & Utilities
+// ==========================================
+@use './tokens' as *;
+
+// --- Responsive Breakpoint Mixin ---
+@mixin respond-to($breakpoint) {
+    @if $breakpoint == sm {
+        @media (max-width: #{$bp-sm}) { @content; }
+    } @else if $breakpoint == md {
+        @media (max-width: #{$bp-md}) { @content; }
+    } @else if $breakpoint == lg {
+        @media (max-width: #{$bp-lg}) { @content; }
+    } @else if $breakpoint == xl {
+        @media (max-width: #{$bp-xl}) { @content; }
+    } @else {
+        @media (max-width: #{$breakpoint}) { @content; }
+    }
+}
+
+// --- Flexbox Centering Helper ---
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// --- Rows of a list or table ---
+// Every other row takes the stripe and the row under the pointer the hover
+// (the drive's DESIGN_SYSTEM.md, "Rows alternate"); rows carry no border of
+// their own. Both tints are the text color mixed into transparent, so the
+// list must sit on a surface: their contrast was measured there
+// (docs/DESIGN_SYSTEM.md, "Rows").
+@mixin striped-rows {
+    &:nth-child(even) { background-color: var(--row-stripe); }
+    &:hover { background-color: var(--row-hover); }
+}
+
+// --- Text Truncate Helper ---
+@mixin text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

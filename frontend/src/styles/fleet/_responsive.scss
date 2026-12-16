@@ -1,0 +1,64 @@
+// The Details row below the full table width and at phone width.
+
+@use '../tokens' as *;
+@use './settings' as *;
+
+/* --------------------------------------------------------------- narrow view */
+
+// Below $fleet-table-min the heading row goes and each row folds onto three
+// lines; a reading cell then names its own column (data-label) so nothing is
+// left unlabeled.
+@media (max-width: $fleet-table-min) {
+    .fleet-row--heading { display: none; }
+
+    .fleet-cell[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 0.15rem;
+        font-size: $pill-font-min;
+        font-weight: $font-weight-semibold;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .fleet-cell--shots { grid-area: shots; }
+    .fleet-cell--site { grid-area: site; }
+    .fleet-cell--health { grid-area: health; }
+    .fleet-cell--checked { grid-area: checked; }
+    .fleet-cell--traffic { grid-area: traffic; }
+    .fleet-cell--quality { grid-area: quality; }
+    .fleet-cell--upkeep { grid-area: upkeep; }
+    .fleet-cell--network { grid-area: network; }
+    .fleet-cell--csp { grid-area: csp; }
+    .fleet-cell--actions { grid-area: actions; justify-content: flex-end; }
+
+    .fleet-row {
+        grid-template-columns: 142px repeat(5, minmax(0, 1fr));
+        grid-template-areas:
+            "shots site    site    site    checked actions"
+            "shots health  health  health  health  health"
+            ".     traffic quality upkeep  network csp";
+        row-gap: 0.4rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .fleet-shot--mobile { display: none; }
+
+    // A phone has no hover, so the full value a truncated pill keeps in its
+    // `title` was unreachable: "HEADERS 4 mi..." at 375px (11/29/2026). Here a
+    // pill wraps onto a second line instead of losing its value.
+    .fleet-vital { flex-wrap: wrap; white-space: normal; }
+
+    .fleet-row {
+        grid-template-columns: 104px repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "shots   site    site"
+            "shots   health  health"
+            "checked traffic quality"
+            "upkeep  network csp"
+            "actions actions actions";
+    }
+}
+

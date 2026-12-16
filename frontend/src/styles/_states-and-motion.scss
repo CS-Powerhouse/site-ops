@@ -1,0 +1,128 @@
+// Danger zone, animations, disabled buttons, focus and reduced motion.
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+
+/* Danger Zone Styles */
+.danger-zone-container {
+    margin-top: 2rem;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    padding-top: 2rem;
+}
+
+.danger-zone-card {
+    border-left: 4px solid var(--md-sys-color-error) !important;
+    background-color: color-mix(in srgb, var(--md-sys-color-error) 4%, var(--md-sys-color-surface)) !important;
+}
+
+.danger-zone-title {
+    color: var(--md-sys-color-error);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.danger-zone-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.danger-zone-checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.danger-zone-checkbox {
+    width: auto !important;
+}
+
+.danger-zone-button {
+    transition: var(--transition);
+}
+
+.danger-zone-button-active {
+    background-color: var(--md-sys-color-error) !important;
+    color: var(--md-sys-color-on-error) !important;
+    cursor: pointer;
+}
+
+.danger-zone-button-disabled {
+    background-color: var(--md-sys-color-surface-variant) !important;
+    color: var(--md-sys-color-outline) !important;
+    cursor: not-allowed;
+}
+
+/* Animation Keyframes & Classes */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+    display: inline-block;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Button Disabled Styling */
+.md-button:disabled, .md-button[disabled] {
+    background-color: var(--md-sys-color-surface-variant) !important;
+    color: var(--md-sys-color-outline) !important;
+    border-color: var(--md-sys-color-outline-variant) !important;
+    cursor: not-allowed !important;
+    opacity: 0.6 !important;
+    /* No pointer-events:none here. It suppressed the native title tooltip on
+       disabled controls -- and for a permanently disabled control like the
+       "Ready" status pill, that tooltip is the only place the reason is
+       explained. The disabled attribute already blocks activation. */
+}
+
+
+/* ==========================================
+   Focus visibility
+   ==========================================
+   Only .badge-clickable used to define a focus style, so buttons, tabs and
+   the help accordions were entirely invisible to keyboard users. */
+:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+    // No border-radius here: the ring follows the element's own shape, and
+    // setting one squared off every focused pill and control (DESIGN_SYSTEM.md,
+    // "Shape" -- a shape says what a thing is, focused or not).
+}
+
+.md-button:focus-visible,
+.md-tab:focus-visible,
+.btn-icon:focus-visible,
+.status-toggle-pill:focus-visible,
+.help-accordion summary:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+}
+
+/* The accordion summary explicitly cleared its outline. */
+.help-accordion summary {
+    outline: revert;
+}
+
+/* ==========================================
+   Reduced motion
+   ==========================================
+   The spinners and pulses; nothing on the page moves for its own sake. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

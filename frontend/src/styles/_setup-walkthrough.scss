@@ -1,0 +1,114 @@
+// The first-run setup walkthrough. Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
+
+.setup-walkthrough {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+    max-width: 48rem;
+}
+
+// The steps as one numbered row: a count in a round chip over the step's name, so six steps read as a
+// sequence instead of a run of words that wraps. The state words stay in the markup for a screen reader.
+.setup-progress {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+    gap: $space-3;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: setup-step;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.setup-progress-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-2;
+    counter-increment: setup-step;
+
+    &::before {
+        content: counter(setup-step);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: $space-6;
+        height: $space-6;
+        border-radius: $radius-pill;
+        background-color: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface-variant);
+        font-weight: 600;
+    }
+}
+
+.setup-progress-done::before {
+    content: "\2713"; // a check mark, written as a CSS escape so no encoding can garble it
+}
+
+.setup-progress-current {
+    color: var(--md-sys-color-on-surface);
+    font-weight: 600;
+
+    &::before {
+        background-color: var(--md-sys-color-primary);
+        color: var(--md-sys-color-on-primary);
+    }
+}
+
+.setup-panel {
+    padding: $space-6;
+    background-color: var(--md-sys-color-surface-container);
+
+    h3 {
+        margin-top: 0;
+    }
+}
+
+.setup-step {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+
+    p {
+        margin: 0;
+    }
+
+    // The design system's link color; without it the browser's default blue showed, unreadable on dark.
+    a {
+        color: var(--md-sys-color-primary);
+    }
+}
+
+.setup-actions,
+.setup-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+}
+
+.setup-result {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    padding-top: $space-4;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+
+    h3,
+    p {
+        margin: 0;
+    }
+}
+
+.setup-parts {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    margin: 0;
+    padding-left: $space-6;
+}
+
+.setup-reasons {
+    margin: 0;
+    padding-left: $space-6;
+}

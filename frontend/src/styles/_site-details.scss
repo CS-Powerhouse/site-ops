@@ -1,0 +1,139 @@
+// Site Details page -- classes added by the 2026-09-13 UX audit pass.
+//
+// Imported from SiteDetails.jsx rather than @use'd from index.scss, so it lands
+// after index.scss in the cascade (main.jsx imports index.scss first) and does
+// not touch that 3,000-line file. Tokens only: MD3 colour roles and the
+// _tokens.scss scales, never a literal colour or spacing value.
+@use './tokens' as *;
+
+// "Checked 09/13/2026 7:41 PM (2h ago)" beside the site's health badge -- a
+// verdict with no age beside it cannot answer "is this site healthy now?".
+.sd-checked-meta {
+    font-size: 0.8rem;
+    color: var(--md-sys-color-outline);
+}
+
+// Stale is --warn in the shared status vocabulary (the hub's DESIGN_SYSTEM.md).
+.sd-checked-meta--stale {
+    color: var(--md-sys-color-warning);
+    font-weight: $font-weight-medium;
+}
+
+// The verdict's reasons under the site's name, edged in the verdict's tone.
+.sd-status-reasons {
+    margin: 0.35rem 0 0;
+    padding: 0.35rem 0 0.35rem 1.5rem;
+    border-left: 3px solid var(--md-sys-color-outline);
+    font-size: 0.9rem;
+    color: var(--md-sys-color-on-surface);
+
+    li + li { margin-top: 0.15rem; }
+}
+.sd-status-reasons--danger { border-left-color: var(--md-sys-color-error); }
+.sd-status-reasons--warning { border-left-color: var(--md-sys-color-warning); }
+.sd-status-reasons--info { border-left-color: var(--md-sys-color-primary); }
+
+// Recent checks: striped one-line rows -- verdict, time, first reason -- in
+// place of boxed cards that each said "HTTP 200" (review 3.E).
+.sd-history-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: $space-3;
+}
+
+// A real link, so it is reachable by keyboard and opens in a new tab.
+.sd-history-row {
+    display: grid;
+    grid-template-columns: 6.5rem 10.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-2 $space-3;
+    color: var(--md-sys-color-on-surface);
+    text-decoration: none;
+
+    &:nth-child(odd) { background-color: var(--md-sys-color-surface-variant); }
+    &:hover { background-color: var(--md-sys-color-surface-container-high); }
+}
+
+.sd-history-row__when {
+    font-size: 0.8rem;
+    color: var(--md-sys-color-outline);
+    white-space: nowrap;
+}
+
+.sd-history-row__reason {
+    display: flex;
+    gap: $space-2;
+    min-width: 0;
+    font-size: 0.875rem;
+}
+
+.sd-history-row__reason-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// The count stays visible however long the first reason is.
+.sd-history-row__more {
+    flex-shrink: 0;
+    color: var(--md-sys-color-outline);
+}
+.sd-history-row__go {
+    font-size: 1.1rem;
+    color: var(--md-sys-color-primary);
+}
+
+// A phone has no room for four columns: the reason takes its own line.
+@media (max-width: 600px) {
+    .sd-history-row {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+    .sd-history-row__reason {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+
+// A screenshot you can enlarge is a control, so it is a button.
+.sd-shot-button {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    width: 100%;
+
+    img {
+        display: block;
+        width: 100%;
+        border-radius: $radius-container;
+        border: 1px solid var(--md-sys-color-outline-variant);
+    }
+}
+
+.sd-shot-button--mobile {
+    width: 140px;
+}
+
+.sd-muted {
+    color: var(--md-sys-color-outline);
+}
+
+// In-place load failure: the address the user opened stays in the bar.
+.sd-load-error {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-3;
+    padding: $space-6 0;
+
+    h2 {
+        margin: 0;
+    }
+}
+
+.sd-load-error__actions {
+    display: flex;
+    gap: $space-2;
+}

@@ -1,0 +1,265 @@
+// Quick actions, grid modes and the Details view's rows.
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
+
+/* Quick Actions */
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    padding-top: 1rem;
+    margin-top: auto;
+}
+
+.view-toggle-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Grid Container Modes */
+.sites-grid {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.sites-grid.grid-view {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+}
+
+.sites-grid.compact-view {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.75rem;
+}
+
+/* Details View: 2-Column Grid of Ultra-Compact 1-Row Site Cards */
+.sites-grid.details-view {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    gap: 0.4rem 0.65rem;
+}
+
+/* Card Header & Title Group */
+.card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: default;
+}
+
+.status-circle-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.status-circle-green {
+    background-color: var(--md-sys-color-success);
+    box-shadow: 0 0 5px color-mix(in srgb, var(--md-sys-color-success) 50%, transparent);
+}
+
+.status-circle-yellow {
+    background-color: var(--md-sys-color-warning);
+    box-shadow: 0 0 5px color-mix(in srgb, var(--md-sys-color-warning) 50%, transparent);
+}
+
+.status-circle-orange {
+    background-color: var(--md-sys-color-caution);
+    box-shadow: 0 0 5px color-mix(in srgb, var(--md-sys-color-caution) 50%, transparent);
+}
+
+.status-circle-red {
+    background-color: var(--md-sys-color-error);
+    box-shadow: 0 0 5px color-mix(in srgb, var(--md-sys-color-error) 50%, transparent);
+}
+
+/* Staleness & Lowercase Small Badges */
+// .badge-sm's real, live definition is further down (it was defined twice --
+// this comment is what's left after removing the dead first copy, so a
+// reader who remembers seeing one here isn't left looking for a rule that
+// silently moved).
+.badge-lowercase {
+    text-transform: lowercase;
+}
+
+.badge-stale-yellow {
+    background-color: color-mix(in srgb, var(--md-sys-color-warning) 15%, transparent);
+    color: var(--md-sys-color-warning);
+    border: 1px solid color-mix(in srgb, var(--md-sys-color-warning) 40%, transparent);
+}
+
+.badge-stale-orange {
+    background-color: color-mix(in srgb, var(--md-sys-color-caution) 15%, transparent);
+    color: var(--md-sys-color-caution);
+    border: 1px solid color-mix(in srgb, var(--md-sys-color-caution) 40%, transparent);
+}
+
+.sites-grid.grid-view,
+.sites-grid.compact-view {
+    align-items: stretch;
+}
+
+.site-card-default {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 1.25rem;
+    height: 100%;
+}
+
+.site-card-default .site-card-thumb {
+    width: 100%;
+    height: 160px;
+    border-radius: $radius-container;
+    position: relative;
+    overflow: hidden;
+    background: var(--md-sys-color-surface-variant);
+}
+
+.site-card-default .site-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.thumb-loading-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--md-sys-color-surface-variant);
+    color: var(--md-sys-color-outline);
+}
+
+.thumb-capturing-msg {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.spin-icon,
+.spin {
+    animation: spin 1.2s linear infinite;
+}
+
+@keyframes pulse-throb {
+    0% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--md-sys-color-primary) 40%, transparent); }
+    50% { opacity: 0.75; transform: scale(0.98); box-shadow: 0 0 14px 4px color-mix(in srgb, var(--md-sys-color-primary) 60%, transparent); }
+    100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--md-sys-color-primary) 40%, transparent); }
+}
+
+.btn-throbbing {
+    animation: pulse-throb 1.2s infinite ease-in-out !important;
+    color: var(--md-sys-color-primary) !important;
+    border-color: var(--md-sys-color-primary) !important;
+}
+
+.site-card-compact {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+    height: 100%;
+}
+
+.site-card-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex: 1;
+}
+
+.site-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    align-items: flex-end;
+    gap: 0.35rem;
+    min-height: 44px;
+    margin-top: auto;
+}
+
+.card-actions,
+.site-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    width: 100%;
+}
+
+/* Details View: one fleet-row per site, full width, stacked on one surface
+   so the rows alternate rather than float as separate boxes -- see
+   styles/_fleet.scss for the row itself (.fleet-row and its children). */
+.sites-grid.details-view {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    background-color: var(--md-sys-color-surface);
+}
+
+.last-checked-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--md-sys-color-outline);
+}
+
+// An old or missing check: the age line carries it, not a dot that reads as health.
+.last-checked-label--old {
+    color: var(--md-sys-color-warning);
+    font-weight: $font-weight-medium;
+}
+
+// Unused since the Details row switched to the fleet row layout (its verdict
+// pill is Badge variant="tinted" instead), kept as a supported Badge size
+// rather than deleted -- see the note on Badge.jsx's variant="tinted".
+.badge-micro {
+    font-size: $pill-font-min;
+    /* Was 16px tall while being clickable -- under the 24px WCAG 2.2 minimum.
+       The visual chip stays compact; padding provides the target area. */
+    padding: 0.25rem 0.4rem;
+    min-height: 24px;
+    line-height: 1;
+    border-radius: $radius-pill;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+// The Full-card/Compact views' maintenance tags (Core/Plugins/Themes/vuln/
+// static site) -- deliberately the smallest pill on those cards now, so the
+// health status pill (.badge, below) is what the eye lands on first.
+/* A pill, like every other badge size: before 09/27/2026 it sat on a 4px
+   corner, so the same HEALTHY status was a pill on a card and a square tag
+   in the site header. */
+.badge-sm {
+    font-size: $pill-font-min;
+    padding: $pill-pad-sm;
+    min-height: 18px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    border-radius: $radius-pill;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.btn-xs .material-symbols-outlined {
+    font-size: 14px;
+}

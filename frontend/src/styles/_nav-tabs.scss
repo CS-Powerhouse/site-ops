@@ -1,0 +1,47 @@
+// The navigation tabs.
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+
+/* Material Design 3 Navigation Tabs */
+.md-tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 2px solid var(--md-sys-color-surface-variant);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0;
+    // Scroll sideways on a narrow screen, never up and down: a vertical
+    // scrollbar used to sit beside the tabs at every width.
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.md-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.95rem;
+    font-weight: 500;
+    font-family: 'Outfit', sans-serif;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.md-tab:hover {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.md-tab.active {
+    color: var(--md-sys-color-primary);
+    border-bottom-color: var(--md-sys-color-primary);
+    background-color: var(--md-sys-color-primary-container);
+    font-weight: 600;
+}
+
+.md-tab .material-symbols-outlined {
+    font-size: 1.2rem;
+}

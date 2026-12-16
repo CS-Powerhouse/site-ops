@@ -1,0 +1,68 @@
+// Toggle chips: the estate's filter control (docs/DESIGN_SYSTEM.md, "Filters").
+// A pill per option, its count in bold, pressed state drawn in the option's
+// tone (or the accent when it has none). Moved here from the attention strip's
+// .fleet-count so every filtered list uses the one chip.
+
+@use './tokens' as *;
+
+.filter-chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+}
+
+.filter-chip {
+    --chip-tone: var(--md-sys-color-primary);
+    font: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: var(--target-min);
+    padding: 0.12rem 0.6rem;
+    border-radius: $radius-pill;
+    border: 1px solid var(--chip-tone);
+    background: transparent;
+    color: var(--chip-tone);
+    letter-spacing: 0.01em;
+    transition: background-color var(--transition), color var(--transition);
+
+    &:hover { background: color-mix(in srgb, var(--chip-tone) 14%, transparent); }
+
+    &[aria-pressed="true"] {
+        background: var(--chip-tone);
+        color: var(--md-sys-color-surface);
+        font-weight: $font-weight-semibold;
+    }
+}
+
+.filter-chip--danger { --chip-tone: var(--md-sys-color-error); }
+.filter-chip--warn { --chip-tone: var(--md-sys-color-warning); }
+.filter-chip--info { --chip-tone: var(--md-sys-color-info); }
+.filter-chip--muted { --chip-tone: var(--md-sys-color-on-surface-variant); }
+
+.filter-chip-count { font-weight: $font-weight-bold; }
+
+.filter-chips-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    margin-left: $space-2;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+// A text button: clearing is a quiet action beside the chips, not another chip.
+.filter-chips-clear {
+    font: inherit;
+    cursor: pointer;
+    min-height: var(--target-min);
+    padding: 0 $space-1;
+    border: 0;
+    border-radius: $radius-control;
+    background: transparent;
+    color: var(--md-sys-color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}

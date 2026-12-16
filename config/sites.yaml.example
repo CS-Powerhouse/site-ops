@@ -1,0 +1,10 @@
+# One static site, checked over plain HTTP: no server login needed.
+# Copy this file to config/sites.yaml and put your own site in place of the example.
+
+sites:
+  example-site:
+    display_name: Example Site
+    kind: static
+    status: Ready
+    health_check_url: https://example.com
+    domain: example.com

@@ -1,0 +1,426 @@
+// The Site Cards view: grid and card anatomy.
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+/* Grid & Cards */
+.sites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+}
+
+// A card is separated from the page by its background (the surface on the
+// page ground) and the gap around it -- never an outline, a shadow or a hover
+// lift (the drive's DESIGN_SYSTEM.md, "Shape"; DESIGN_SYSTEM.md here, "Cards").
+.md-card {
+    background-color: var(--md-sys-color-surface);
+    border-radius: $radius-container;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.card-title h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.card-title span {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.admin-section-card {
+    padding: 2rem;
+    gap: 1.5rem;
+}
+
+.admin-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    padding-bottom: 1rem;
+}
+
+.admin-section-title {
+    margin: 0;
+}
+
+.admin-section-copy {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-outline);
+}
+
+.admin-section-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.admin-file-upload-label {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.admin-status-panel,
+.admin-empty-state {
+    color: var(--md-sys-color-outline);
+    text-align: center;
+    padding: 2rem;
+}
+
+.admin-empty-state {
+    background-color: var(--md-sys-color-surface-container);
+    border-radius: $radius-container;
+}
+
+.admin-list,
+.backup-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.admin-item,
+.backup-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: $radius-container;
+    @include striped-rows;
+}
+
+.admin-item-meta,
+.backup-item-meta {
+    min-width: 0;
+}
+
+.admin-item-meta strong,
+.backup-item-meta strong {
+    display: block;
+}
+
+.admin-item-meta span,
+.backup-item-meta span {
+    font-size: 0.75rem;
+    color: var(--md-sys-color-outline);
+}
+
+.backup-item-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.admin-profiles-grid {
+    grid-template-columns: 1fr 1.1fr;
+}
+
+.admin-panel-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.admin-panel-divider {
+    border-right: 1px solid var(--md-sys-color-outline-variant);
+    padding-right: 1.5rem;
+}
+
+.admin-panel-heading {
+    margin: 0 0 1rem 0;
+}
+
+.profile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow-y: auto;
+    max-height: 60vh;
+}
+
+.profile-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border-left: 3px solid transparent;
+    border-radius: $radius-container;
+    @include striped-rows;
+}
+
+// The profile being edited: the accent's soft fill and its edge, so it reads
+// as selected without a box.
+.profile-card--active,
+.profile-card--active:nth-child(even),
+.profile-card--active:hover {
+    border-left-color: var(--md-sys-color-primary);
+    background-color: var(--md-sys-color-primary-container);
+}
+
+.profile-card-meta {
+    min-width: 0;
+}
+
+.profile-card-title {
+    display: block;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.profile-card-copy {
+    font-size: 0.75rem;
+    color: var(--md-sys-color-outline);
+}
+
+.profile-card-actions {
+    display: flex;
+    gap: 0.25rem;
+    flex-shrink: 0;
+}
+
+.profile-icon-button {
+    width: 28px;
+    height: 28px;
+}
+
+.profile-icon-button--danger {
+    color: var(--md-sys-color-error);
+    border-color: var(--md-sys-color-outline-variant);
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-control-monospace {
+    min-height: 80px;
+    font-family: monospace;
+    font-size: 0.75rem;
+}
+
+.admin-help-panel {
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    border-radius: $radius-container;
+    background-color: var(--md-sys-color-surface-container);
+    font-size: 0.8125rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.admin-help-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-help-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--md-sys-color-outline);
+}
+
+.admin-help-indicator--active {
+    background-color: var(--md-sys-color-success);
+}
+
+.admin-help-block {
+    color: var(--md-sys-color-outline);
+    font-size: 0.75rem;
+    line-height: 1.3;
+}
+
+.admin-help-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    gap: 1rem;
+}
+
+.admin-help-button {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+.admin-help-list {
+    margin: 0.25rem 0 0 1rem;
+    padding: 0;
+    list-style: disc;
+}
+
+.admin-help-list li {
+    margin-bottom: 0.35rem;
+}
+
+.admin-help-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.admin-help-top-border {
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    padding-top: 0.75rem;
+}
+
+.admin-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.security-scan-root {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.security-status-card {
+    margin-bottom: 1.5rem;
+}
+
+.security-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.security-status-title {
+    margin: 0;
+}
+
+.security-status-copy {
+    font-size: 0.85rem;
+    color: var(--md-sys-color-outline);
+    margin-top: 0.25rem;
+}
+
+.security-status-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.security-action-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.security-data-section {
+    margin-top: 1rem;
+}
+
+.security-data-heading {
+    color: var(--md-sys-color-primary);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.code-block {
+    background-color: var(--md-sys-color-surface-variant);
+    padding: 1rem;
+    border-radius: $radius-container;
+    overflow-x: auto;
+    font-family: monospace;
+    white-space: pre-wrap;
+}
+
+.security-alert {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.security-alert-row {
+    padding: 1rem;
+    background-color: var(--md-sys-color-warning-container);
+    color: var(--md-sys-color-on-warning-container);
+    border-radius: $radius-container;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.security-alert-copy {
+    font-size: 0.875rem;
+    margin: 0.5rem 0 0 0;
+}
+
+.security-data-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.security-data-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.9rem;
+}
+
+.security-data-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-left: 1rem;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.security-data-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.85rem;
+    padding: 0.2rem 0;
+}
+
+.security-empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--md-sys-color-outline);
+}
+
+.security-empty-state-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}

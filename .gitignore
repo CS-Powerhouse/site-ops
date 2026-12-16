@@ -1,0 +1,28 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Your own settings and secrets: never commit these.
+# config/.env holds the encryption key and the dashboard's access token.
+config/.env
+config/.env.bak*
+config/credentials.enc
+
+# What the app keeps about your sites, and its working state.
+config/sites.yaml
+config/sites.yaml.bak*
+config/site-state.yaml
+config/discovered_sites.json
+config/admin_data.json
+config/admin_data.json.lock
+config/admin_notes.txt
+
+# What it writes as it runs.
+logs/
+screenshots/
+backups/
+
+# The installer's own bookkeeping (which process is the running dashboard, which port).
+run/

@@ -1,0 +1,150 @@
+// Badges: soft, solid and tinted.
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
+
+/* Badges. The default (soft) size is the status pill everywhere it's used
+   -- Site Cards' own health badge chief among them -- sized up for
+   readability; everything sitting next to it (.badge-sm, .fleet-kind,
+   .fleet-vital) is sized down so the status pill stays what the eye lands
+   on first. */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: $pill-pad-status;
+    border-radius: $radius-pill;
+    font-size: $pill-font-status;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.badge .material-symbols-outlined { font-size: 14px; }
+
+.badge-success {
+    background-color: var(--md-sys-color-success-container);
+    color: var(--md-sys-color-on-success-container);
+}
+
+.badge-error {
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+}
+
+.badge-warning {
+    background-color: var(--md-sys-color-warning-container);
+    color: var(--md-sys-color-on-warning-container);
+}
+
+.badge-neutral {
+    background-color: var(--md-sys-color-surface-variant);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+// A notice, so the one info blue -- never the primary color, which means
+// "act here" (D5A, 11/16/2026).
+.badge-info {
+    background-color: var(--md-sys-color-info-container);
+    color: var(--md-sys-color-on-info-container);
+}
+
+/* Sizing stays .badge's own: inheriting font-size here used to make every
+   clickable status pill render at the parent's 16px. */
+.badge-clickable {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    transition: filter var(--transition);
+}
+
+.badge-clickable:hover {
+    filter: brightness(0.93);
+}
+
+.badge-clickable:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+}
+
+/* Solid-fill badges: opaque colour, unlike .badge's soft container fill
+   above -- kept as a distinct, more emphatic treatment on purpose (the
+   per-finding severity chip and the health-check report's own overall
+   status badge, both consolidated into the shared Badge component from
+   what used to be .hcd-badge / .hcd-status-badge). */
+.badge-solid {
+    border-radius: $radius-pill;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+.badge-solid-success { background-color: var(--md-sys-color-success); color: var(--md-sys-color-on-success); }
+.badge-solid-warning { background-color: var(--md-sys-color-warning); color: var(--md-sys-color-on-warning); }
+.badge-solid-error   { background-color: var(--md-sys-color-error);   color: var(--md-sys-color-on-error); }
+.badge-solid-info    { background-color: var(--md-sys-color-info); color: var(--md-sys-color-on-info); }
+.badge-solid-neutral { background-color: var(--md-sys-color-outline); color: var(--md-sys-color-on-surface-inverse); }
+
+// Per-finding severity chip (was .hcd-badge).
+.badge-solid-xs {
+    padding: 0.15rem 0.55rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+}
+
+// The health-check report's own overall-status badge (was .hcd-status-badge).
+.badge-solid-lg {
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
+}
+
+.badge-solid__icon { font-size: 15px; }
+
+// cursor/user-select only when the badge actually does something -- unlike
+// the .hcd-status-badge it replaces, which set both unconditionally even on
+// the one call site (SiteDetails' Server Health card) that has no onClick.
+.badge-interactive {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Tinted badges: translucent tone-coloured fill, border and text all the
+   same colour -- the Details row's own treatment (was .fleet-pill), distinct
+   from both of the above because that row is dense enough that an opaque
+   fill competes with everything around it. This is the row's status pill --
+   sized up for readability, same as .badge above, while the row's other
+   pills (.fleet-kind, .fleet-vital) are sized down. */
+.badge-tinted {
+    display: inline-flex;
+    align-items: baseline;
+    align-self: flex-start;
+    cursor: pointer;
+    font: inherit;
+    font-size: $pill-font-status;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.05em;
+    padding: $pill-pad-status;
+    border-radius: $radius-pill;
+    text-transform: uppercase;
+}
+.badge-tinted-success,
+.badge-tinted-warning,
+.badge-tinted-error,
+.badge-tinted-info,
+.badge-tinted-neutral {
+    border: 1px solid var(--badge-tone);
+    background: color-mix(in srgb, var(--badge-tone) 16%, transparent);
+    color: var(--badge-tone);
+}
+.badge-tinted-success { --badge-tone: var(--md-sys-color-success); }
+.badge-tinted-warning { --badge-tone: var(--md-sys-color-warning); }
+.badge-tinted-error   { --badge-tone: var(--md-sys-color-error); }
+.badge-tinted-info    { --badge-tone: var(--md-sys-color-info); }
+.badge-tinted-neutral { --badge-tone: var(--md-sys-color-outline); }
+.badge-tinted:hover {
+    background: color-mix(in srgb, var(--badge-tone) 30%, transparent);
+}

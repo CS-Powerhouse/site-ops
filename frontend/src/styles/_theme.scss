@@ -1,0 +1,199 @@
+// Colour, shape and type tokens as CSS custom properties, and the palette layers.
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:root {
+    /* Color Tokens (Light Theme) */
+    --md-sys-color-primary: #005FAF;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #D4E3FF;
+    --md-sys-color-on-primary-container: #001C3A;
+    
+    --md-sys-color-secondary: #535F70;
+    --md-sys-color-on-secondary: #ffffff;
+    --md-sys-color-secondary-container: #D7E3F7;
+    --md-sys-color-on-secondary-container: #101C2B;
+
+    --md-sys-color-surface: #FAF9FD;
+    --md-sys-color-on-surface: #1A1C1E;
+    --md-sys-color-surface-variant: #E0E2EC;
+    --md-sys-color-on-surface-variant: #43474E;
+    --md-sys-color-surface-dim: #DAD9DD;
+    --md-sys-color-surface-container: #EFEDF1;
+    --md-sys-color-surface-container-high: #E9E7EC;
+    --md-sys-color-on-surface-inverse: #ffffff;
+
+    /* A step below --md-sys-color-surface (1.09:1, the Hub's own step), so a
+       card or band reads as separate by its background, with no outline. Was
+       #F8F9FA, 1.01:1 against the surface, which left only borders to do it. */
+    --md-sys-color-background: #EFF0F3;
+    --md-sys-color-on-background: #1A1C1E;
+    
+    /* Darkened from #73777F, which measured 4.29:1 as text on the surface and
+       3.89:1 on a hovered row: meta text sits in this color. 5.03:1 and
+       4.56:1 now; as a control's underline it is well over 3:1. */
+    --md-sys-color-outline: #686C74;
+    --md-sys-color-outline-variant: #C3C6CF;
+
+    /* Semantic Colors */
+    --md-sys-color-error: #BA1A1A;
+    --md-sys-color-on-error: #ffffff;
+    --md-sys-color-error-container: #FFDAD6;
+    --md-sys-color-on-error-container: #410002;
+
+    /* Darkened from #198754 (3.92:1 on a hovered row) to 4.65:1. */
+    --md-sys-color-success: #147A4A;
+    --md-sys-color-on-success: #ffffff;
+    --md-sys-color-success-container: #D1E7DD;
+    --md-sys-color-on-success-container: #0F5132;
+
+    /* Darkened from #B78A00: paired with white text it measured ~3.0:1, under
+       the 4.5:1 AA floor for the SeverityBadge and other filled warning chips.
+       Then from #8A6800 (4.48:1 on a hovered row) to #846400, 4.78:1. */
+    --md-sys-color-warning: #846400;
+    --md-sys-color-on-warning: #ffffff;
+    --md-sys-color-warning-container: #FFF3CD;
+    --md-sys-color-on-warning-container: #664D03;
+
+    /* Notices: neutral information that needs reading, not acting on. One calm
+       blue across every internal tool (decided 11/16/2026), so these are
+       the estate sheet's values rather than a Material hue of this app's own;
+       5.27:1 or better as text on every light surface here, the hovered row
+       included. Never the primary color: a notice is not an action. */
+    --md-sys-color-info: #1C6391;
+    --md-sys-color-on-info: #ffffff;
+    --md-sys-color-info-container: #E4F0F8;
+    --md-sys-color-on-info-container: #0B3A57;
+
+    /* Between warning and error: the third step of a four-step scale (a site's
+       staleness: fresh, stale, very stale, critical). Mixed from the two rather
+       than given a hex of its own, so it follows the dark palette too. */
+    --md-sys-color-caution: color-mix(in srgb, var(--md-sys-color-warning), var(--md-sys-color-error));
+
+    /* What dims the page behind a dialog, and frames the image lightbox. The
+       same in both themes on purpose -- it darkens whatever is beneath it -- so
+       the dark palette does not override either. */
+    --md-sys-color-scrim: #000000;
+    --md-sys-color-on-scrim: #ffffff;
+
+    /* Elevation: only what floats over the page -- a dialog, a toast. A card
+       or panel sits in the page and is separated by background and space. */
+    --md-sys-elevation-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.1), 0px 1px 2px 0px rgba(0, 0, 0, 0.15);
+    --md-sys-elevation-3: 0px 4px 12px 4px rgba(0, 0, 0, 0.1), 0px 2px 6px 0px rgba(0, 0, 0, 0.15);
+
+    /* Shape: the three radii of _tokens.scss, for an inline JS style that
+       cannot reach a SCSS variable. Containers square, controls 4px, pills
+       round (DESIGN_SYSTEM.md, "Shape"). */
+    --md-sys-shape-corner-none: #{$radius-container};
+    --md-sys-shape-corner-control: #{$radius-control};
+    --md-sys-shape-corner-full: #{$radius-pill};
+
+    /* Portfolio estate roles. Every internal tool makes the same twelve role
+       names resolve (the hub's standards/DESIGN_SYSTEM.md, "Internal tools
+       share one design vocabulary"), so a status green means one thing across
+       the estate. These alias onto the Material palette above rather than
+       replacing it: Material stays the design system here (docs/
+       DESIGN_SYSTEM.md, "Own palette"), so the hub checks these names and
+       not their values. Because they are `var()` references they follow the
+       dark-theme overrides automatically. --border is the edge of a control,
+       so it is the outline (3:1 or better), never the faint outline-variant. */
+    --bg: var(--md-sys-color-background);
+    --surface: var(--md-sys-color-surface);
+    --surface-raised: var(--md-sys-color-surface-container);
+    --border: var(--md-sys-color-outline);
+    --text: var(--md-sys-color-on-surface);
+    --text-muted: var(--md-sys-color-on-surface-variant);
+    --accent: var(--md-sys-color-primary);
+    --accent-soft: var(--md-sys-color-primary-container);
+    --ok: var(--md-sys-color-success);
+    --warn: var(--md-sys-color-warning);
+    --danger: var(--md-sys-color-error);
+    --info: var(--md-sys-color-info);
+    --info-soft: var(--md-sys-color-info-container);
+    /* Row lists stripe their even rows and mark the hovered one (the drive's
+       DESIGN_SYSTEM.md, "Rows alternate"): the text color mixed into
+       transparent, so one pair serves both themes. 3% and 5% are the Hub's,
+       the most a row can take while every text token keeps 4.5:1. */
+    --row-stripe: color-mix(in srgb, var(--text) 3%, transparent);
+    --row-hover: color-mix(in srgb, var(--text) 5%, transparent);
+    /* The rest of the estate's shared set: the hit-target floor (WCAG 2.2,
+       2.5.8, for a desktop-first tool), the one motion token, and the shape
+       vocabulary under the estate's names. */
+    --target-min: 24px;
+    --transition: #{$transition-duration} ease;
+    --radius-container: var(--md-sys-shape-corner-none);
+    --radius-control: var(--md-sys-shape-corner-control);
+    --radius-pill: var(--md-sys-shape-corner-full);
+
+    color-scheme: light;
+}
+
+/* Three layers decide which palette applies, and the order is the design:
+   the light palette above is always defined; automatic dark mode comes next,
+   guarded by :not([data-theme="light"]) so choosing light on a dark machine
+   wins; and the explicit dark attribute comes last so choosing dark on a light
+   machine wins too. Replacing the media query with the attribute alone would
+   silently remove automatic dark mode for everyone who never opens the toggle,
+   which is most people. `color-scheme` is set alongside each because native
+   chrome -- <select>, scrollbars, confirm() -- reads that and nothing else. */
+@mixin dark-palette {
+    color-scheme: dark;
+
+    /* Color Tokens (Dark Theme) */
+    --md-sys-color-primary: #A4C8FF;
+    --md-sys-color-on-primary: #003162;
+    --md-sys-color-primary-container: #004787;
+    --md-sys-color-on-primary-container: #D4E3FF;
+    
+    --md-sys-color-secondary: #BBC7DB;
+    --md-sys-color-on-secondary: #253140;
+    --md-sys-color-secondary-container: #3B4858;
+    --md-sys-color-on-secondary-container: #D7E3F7;
+
+    --md-sys-color-surface: #121316;
+    --md-sys-color-on-surface: #E2E2E6;
+    --md-sys-color-surface-variant: #43474E;
+    --md-sys-color-on-surface-variant: #C3C6CF;
+    --md-sys-color-surface-dim: #131316;
+    --md-sys-color-surface-container: #1E1F23;
+    --md-sys-color-surface-container-high: #292A2E;
+    --md-sys-color-on-surface-inverse: #1A1C1E;
+
+    /* A step below the surface, as in light (1.08:1; was #0B0E11, 1.04:1). */
+    --md-sys-color-background: #070809;
+    --md-sys-color-on-background: #E2E2E6;
+    
+    --md-sys-color-outline: #8D9199;
+    --md-sys-color-outline-variant: #43474E;
+
+    --md-sys-color-error: #FFB4AB;
+    --md-sys-color-on-error: #690005;
+    --md-sys-color-error-container: #93000A;
+    --md-sys-color-on-error-container: #FFDAD6;
+
+    --md-sys-color-success: #75DD87;
+    --md-sys-color-on-success: #00390F;
+    --md-sys-color-success-container: #0F5132;
+    --md-sys-color-on-success-container: #D1E7DD;
+
+    --md-sys-color-warning: #FFC000;
+    --md-sys-color-on-warning: #3F2E00;
+    --md-sys-color-warning-container: #4D3A00;
+    --md-sys-color-on-warning-container: #FFF3CD;
+
+    --md-sys-color-info: #6FB1E6;
+    --md-sys-color-on-info: #0B0E11;
+    --md-sys-color-info-container: #1A2E3D;
+    --md-sys-color-on-info-container: #CDE6F7;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { @include dark-palette; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root { --transition: 0ms; }
+}
+
+:root[data-theme="dark"] { @include dark-palette; }

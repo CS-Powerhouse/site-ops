@@ -1,0 +1,25 @@
+// The Details row.
+//
+// Dense over roomy: this is an instrument panel, not a marketing page, and a
+// row should carry a site's whole state without the eye leaving the line. The
+// budget is one screen -- every registered site visible without scrolling, with
+// its screenshot, its verdict and the reason for that verdict.
+//
+// Originally built for the standalone Fleet command-centre dashboard, kept
+// under its original "fleet" class names after that dashboard was retired as
+// a duplicate of this row on 2026-09-11 -- renaming a still-used, still-
+// accurate set of classes for its own sake just to match the new call site
+// risks a missed reference for no reader benefit.
+//
+// Colour carries meaning only. Every hue below comes from the app's existing
+// Material tokens; nothing here introduces a palette of its own.
+
+// The rules live in fleet/; this file lists them in their cascade order (the
+// order the rules had when this was one file). Shared values: fleet/_settings.
+
+@use './fleet/tone';
+@use './fleet/strip';
+@use './fleet/row';
+@use './fleet/responsive';
+@use './fleet/notice';
+@use './fleet/empty-states';

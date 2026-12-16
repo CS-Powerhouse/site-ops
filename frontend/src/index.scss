@@ -1,0 +1,45 @@
+/* Site Ops - Material Design 3 Inspired Stylesheet */
+// Nothing but the load order. The list below IS the cascade: each partial's
+// rules land where its @use line sits, so a later partial wins a tie against
+// an earlier one. A new partial goes where its rules belong in that order.
+@use './styles/tokens' as *;
+@use './styles/mixins' as *;
+@use './styles/health-check-details';
+@use './styles/user-management-tab';
+@use './styles/fleet';
+@use './styles/theme';
+@use './styles/app-shell';
+@use './styles/site-cards';
+@use './styles/badges';
+@use './styles/card-views';
+@use './styles/buttons';
+@use './styles/forms-and-dialogs';
+@use './styles/status-banners';
+@use './styles/manage-sites';
+@use './styles/site-table';
+@use './styles/responsive-dashboard';
+@use './styles/help-accordions';
+@use './styles/states-and-motion';
+@use './styles/nav-tabs';
+@use './styles/layout-primitives';
+@use './styles/confirm-dialog';
+@use './styles/update-items';
+@use './styles/filter-chips';
+@use './styles/setup-walkthrough';
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: $space-6;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+}

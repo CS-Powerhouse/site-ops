@@ -1,0 +1,145 @@
+// Reset, header, main container, page title and the view tabs' layout.
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
+
+/* Reset & Base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-background);
+    line-height: 1.5;
+    transition: var(--transition);
+}
+
+/* Header */
+.app-header {
+    background-color: var(--md-sys-color-surface);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.brand h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.brand .logo-icon {
+    font-size: 2rem;
+    color: var(--md-sys-color-primary);
+}
+
+/* Footer: the version, for anyone reporting a problem */
+.app-footer {
+    padding: $space-4 $space-8;
+    text-align: center;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Main Container */
+.app-container {
+    // Explicit, not the default `auto`: this is a flex item of `.app-wrapper`
+    // (column direction), and a flex item with auto margins in the cross
+    // axis is never stretched by the spec -- it shrink-to-fits its content
+    // instead. For a CSS grid child like `.sites-grid`, that shrink-to-fit
+    // width collapses well short of the 1200/1680px cap, which is what left
+    // the Site Cards grid only ever wide enough for three of its four
+    // 320px-minmax columns regardless of how wide the window was. An
+    // explicit width restores the intended "fill up to the cap, then centre
+    // the remainder with the auto margins" behaviour.
+    width: 100%;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* The fleet view is a wide instrument panel, and the Site Cards view is a wall
+   of cards -- neither is prose, so neither should be capped at the reading
+   width used for forms. That cap on the cards view left a 320px-minmax grid
+   able to fit only three columns, with the fourth column's worth of width
+   sitting unused on the right. */
+.app-container--wide {
+    max-width: 1680px;
+    margin-top: 1rem;
+}
+
+/* Title Section */
+.page-title-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+.page-title-dashboard {
+    align-items: flex-start;
+}
+
+.page-title-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.page-title-dashboard .page-subtitle {
+    font-size: 0.95rem;
+    color: var(--md-sys-color-on-surface-variant);
+    margin-top: 0.35rem;
+}
+
+.page-title-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* The lifecycle counts and the health attention strip share one line: two
+   stacked rows of status spent most of a row each on a word or two. */
+.dashboard-status-row {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    flex-wrap: wrap;
+    margin-bottom: $space-4;
+
+    .fleet-strip {
+        flex: 1 1 18rem;
+        margin-bottom: 0;
+    }
+}
+
+.dashboard-summary-chips {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    flex-wrap: wrap;
+}
+
+/* Layout only -- appearance comes from the shared .md-tabs/.md-tab pair. */
+.admin-tabs,
+.manage-sites-tabs {
+    flex-wrap: wrap;
+}

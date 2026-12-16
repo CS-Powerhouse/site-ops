@@ -1,0 +1,358 @@
+// The site sections and the Details row itself: grid, heading, thumbnails, identity, verdict, vitals, actions.
+
+@use '../tokens' as *;
+@use '../mixins' as *;
+@use './settings' as *;
+
+/* --------------------------------------------------------------- sections */
+
+// My sites, then client sites (SiteGrid.jsx, utils/siteOwnership.js).
+.fleet-sections {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+}
+
+.fleet-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.fleet-section-title {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* -------------------------------------------------------------------- rows */
+
+.fleet-row {
+    display: grid;
+    grid-template-columns: $fleet-columns;
+    // Top, not centre: a row whose vitals wrap to a second line must not pull
+    // its screenshots, verdict and actions down to re-centre against it -- the
+    // shots and verdict are what an operator's eye lands on first, and they
+    // need to sit at a fixed height whether or not this row has 3 vitals or 9.
+    align-items: start;
+    gap: 0.7rem;
+    padding: $fleet-row-pad 0.6rem;
+    // The left edge is the row's verdict in color (the verdict pill says it in
+    // words); rows are otherwise unboxed and alternate on the list's surface.
+    border-left: 3px solid var(--fleet-tone, var(--md-sys-color-outline));
+    border-radius: $radius-container;
+    transition: var(--transition);
+    @include striped-rows;
+}
+
+// One class, after .fleet-row and before the media blocks, so a narrower
+// layout below still replaces it with its own named areas.
+.fleet-row--without-csp {
+    grid-template-columns: $fleet-columns-without-csp;
+}
+
+.fleet-cell { min-width: 0; }
+
+// The table's one header row, on surface-container (DESIGN_SYSTEM.md, "Rows
+// and cards"): no tone edge, no stripe, no hover.
+.fleet-row--heading {
+    align-items: end;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+    border-left-color: transparent;
+    background: var(--md-sys-color-surface-container);
+
+    &:hover { background: var(--md-sys-color-surface-container); }
+}
+
+.fleet-heading {
+    font-size: $pill-font-min;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--md-sys-color-on-surface-variant);
+    white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- thumbnails */
+
+.fleet-row-shots {
+    display: flex;
+    gap: 0.25rem;
+    align-items: stretch;
+}
+
+.fleet-shot {
+    padding: 0;
+    border: 0;
+    border-radius: $radius-container;
+    overflow: hidden;
+    background: var(--md-sys-color-surface-variant);
+    height: $fleet-shot-h;
+    display: block;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+    }
+}
+
+button.fleet-shot {
+    cursor: zoom-in;
+
+    &:hover { border-color: var(--md-sys-color-primary); }
+}
+
+.fleet-shot--desktop { width: 104px; }
+.fleet-shot--mobile { width: 32px; }
+
+.fleet-shot--empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    color: var(--md-sys-color-outline);
+    text-align: center;
+
+    .material-symbols-outlined { font-size: 16px; }
+}
+
+.fleet-shot-reason {
+    font-size: $pill-font-min;
+    line-height: 1.1;
+    padding: 0 2px;
+}
+
+.fleet-shot--mobile .fleet-shot-reason { display: none; }
+
+/* ------------------------------------------------------------------ identity */
+
+.fleet-row-identity {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.fleet-row-name {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.fleet-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--fleet-tone, var(--md-sys-color-outline));
+    box-shadow: 0 0 6px color-mix(in srgb, var(--fleet-tone, currentColor) 55%, transparent);
+}
+
+.fleet-name-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: $font-weight-semibold;
+    color: var(--md-sys-color-on-surface);
+    cursor: pointer;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover { color: var(--md-sys-color-primary); }
+}
+
+// Smaller than the status pill on purpose -- "other pills" (kind, vitals)
+// read as supporting detail; the verdict pill (badge-tinted) is what an
+// operator's eye should land on first.
+.fleet-kind {
+    font-size: $pill-font-min;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    padding: $pill-pad-sm;
+    // Pill, matching the equivalent static/WordPress tag on Site Cards
+    // (.badge) -- same data, so the same shape.
+    border-radius: $radius-pill;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface-variant);
+    flex-shrink: 0;
+}
+
+.fleet-kind--wordpress {
+    border-color: color-mix(in srgb, var(--md-sys-color-primary) 45%, transparent);
+    color: var(--md-sys-color-primary);
+}
+
+.fleet-domain {
+    font-size: 0.72rem;
+    font-family: $font-family-mono;
+    color: var(--md-sys-color-on-surface-variant);
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover { text-decoration: underline; }
+}
+
+.fleet-domain--none { font-style: italic; }
+
+.fleet-cell--checked {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    font-size: 0.72rem;
+}
+
+.fleet-age {
+    color: var(--md-sys-color-on-surface);
+    white-space: nowrap;
+}
+
+.fleet-age-exact {
+    color: var(--md-sys-color-outline);
+    font-family: $font-family-mono;
+    font-size: $pill-font-min;
+}
+
+.fleet-age--stale .fleet-age { color: var(--md-sys-color-warning); }
+
+/* ------------------------------------------------------------------- verdict */
+
+.fleet-row-verdict {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+// The row's own verdict badge (OK/DEGRADED/CRITICAL/...) is the shared Badge
+// component (variant="tinted"), not a fleet-specific class -- see
+// SiteCard.jsx and .badge-tinted* in index.scss. It's the row's "status
+// pill", sized up there for readability; everything else on the row (kind,
+// vitals) is sized down to keep it the thing the eye lands on first.
+
+// The verdict alone is what sent someone hunting for an outage that was a
+// broken screenshot probe, so the reason sits under it and is never truncated
+// away entirely -- two lines, then an ellipsis, with the rest on hover.
+.fleet-headline {
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1.25;
+    color: var(--md-sys-color-on-surface-variant);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* -------------------------------------------------------------------- vitals */
+
+// One reading per line inside its named column (fleetStatus.js
+// READING_COLUMNS), so a reading always sits under the same heading row to row.
+.fleet-vitals {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+}
+
+.fleet-vital-none { color: var(--md-sys-color-outline); font-size: 0.72rem; }
+
+// A small, readable pill -- deliberately the smallest pill on the row (see
+// the status-pill/other-pills split noted on .fleet-row-verdict above), sized
+// to its own content rather than to its grid column so it stays small even in
+// a wide track. A combined cell's joined value is still available in full on
+// hover (`title`); truncating here is what keeps the pill a pill instead of a
+// bar.
+.fleet-vital {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    padding: $pill-pad-sm;
+    border-radius: $radius-pill;
+    border: 1px solid color-mix(in srgb, var(--fleet-tone, currentColor) 40%, transparent);
+    background: color-mix(in srgb, var(--fleet-tone, currentColor) 10%, transparent);
+    font-size: $pill-font-min;
+    line-height: 1.3;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fleet-vital-label {
+    font-size: $pill-font-min;
+    letter-spacing: 0.06em;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.fleet-vital-value {
+    font-family: $font-family-mono;
+    font-weight: $font-weight-medium;
+    color: var(--fleet-tone, var(--md-sys-color-on-surface));
+}
+
+.fleet-vital--muted .fleet-vital-value { color: var(--md-sys-color-on-surface-variant); }
+
+/* ------------------------------------------------------------------- actions */
+
+.fleet-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.fleet-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font: inherit;
+    font-size: 0.72rem;
+    padding: 0.22rem 0.5rem;
+    border-radius: $radius-control;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    cursor: pointer;
+    transition: var(--transition);
+
+    .material-symbols-outlined { font-size: 15px; }
+
+    &:hover:not(:disabled) {
+        border-color: var(--md-sys-color-primary);
+        color: var(--md-sys-color-primary);
+    }
+
+    &:disabled { opacity: 0.55; cursor: default; }
+}
+
+.fleet-action--primary {
+    border-color: color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent);
+    color: var(--md-sys-color-primary);
+}
+
+.fleet-empty {
+    padding: 2rem;
+    text-align: center;
+    color: var(--md-sys-color-on-surface-variant);
+    background: var(--md-sys-color-surface);
+    border-radius: $radius-container;
+}
+

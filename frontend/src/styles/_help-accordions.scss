@@ -1,0 +1,300 @@
+// Help accordions (details and summary).
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+/* Help Accordions (Details & Summary) */
+.help-accordion {
+    margin-top: 1rem;
+    border-radius: $radius-container;
+    background-color: var(--md-sys-color-surface-container);
+    transition: var(--transition);
+}
+
+.admin-note-card,
+.admin-log-card {
+    padding: 2rem;
+}
+
+.admin-note-body,
+.admin-log-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.admin-note-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-note-label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.admin-note-textarea {
+    min-height: 350px;
+    width: 100%;
+    padding: 0.75rem;
+    font-family: monospace;
+}
+
+.admin-note-description {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-outline);
+}
+
+.admin-note-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.admin-log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    padding-bottom: 1rem;
+    gap: 1rem;
+}
+
+.admin-log-subtitle {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--md-sys-color-outline);
+}
+
+.admin-log-toggle-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.log-filter-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    background-color: var(--md-sys-color-surface-container);
+    padding: 1rem;
+    border-radius: $radius-container;
+}
+
+.log-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.log-filter-group label,
+.log-filter-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.log-filter-search {
+    flex: 1 1 250px;
+}
+
+.log-filter-levels {
+    flex: 1 1 100%;
+}
+
+.log-filter-limit {
+    width: 100px;
+}
+
+.log-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+
+.md-button-destructive {
+    color: var(--md-sys-color-error);
+}
+
+.log-empty-state {
+    color: var(--md-sys-color-outline);
+    text-align: center;
+    padding: 3rem;
+    background-color: var(--md-sys-color-surface-container);
+    border-radius: $radius-container;
+}
+
+.log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow-y: auto;
+    max-height: 60vh;
+    padding-right: 0.5rem;
+}
+
+.log-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.6rem 1rem;
+    border-radius: $radius-container;
+    font-size: 0.825rem;
+    @include striped-rows;
+}
+
+.log-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.log-entry-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.log-entry-tag {
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+    padding: 0.15rem 0.5rem;
+    border-radius: $radius-control;
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.log-entry-summary {
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+}
+
+.log-entry-time {
+    color: var(--md-sys-color-outline);
+    font-family: monospace;
+    font-size: 0.75rem;
+}
+
+.log-entry-message {
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+.log-item-details {
+    margin-top: 0.35rem;
+    padding: 0.5rem;
+    background-color: var(--md-sys-color-surface-container);
+    border-radius: $radius-container;
+    font-family: monospace;
+    font-size: 0.75rem;
+    white-space: pre-wrap;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.system-log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.system-log-item {
+    display: flex;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    border-radius: $radius-container;
+    font-size: 0.825rem;
+    align-items: flex-start;
+    @include striped-rows;
+}
+
+.system-log-time {
+    color: var(--md-sys-color-outline);
+    font-family: monospace;
+    min-width: 150px;
+}
+
+.system-log-level {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    padding: 0.15rem 0.5rem;
+    border-radius: $radius-control;
+    font-size: 0.7rem;
+    font-weight: bold;
+    min-width: 60px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.system-log-message {
+    flex: 1;
+    white-space: pre-wrap;
+    font-family: monospace;
+    font-size: 0.775rem;
+}
+
+.system-log-item-warning .system-log-level {
+    background-color: var(--md-sys-color-warning-container);
+    color: var(--md-sys-color-on-warning-container);
+}
+
+.system-log-item-error .system-log-level {
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+}
+
+
+// Opened help is a notice: the one info blue, never the primary (action) color.
+.help-accordion[open] {
+    background-color: var(--md-sys-color-info-container);
+    color: var(--md-sys-color-on-info-container);
+}
+
+.help-accordion summary {
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none; /* Hide default arrow */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    outline: none;
+    user-select: none;
+}
+
+.help-accordion summary::-webkit-details-marker {
+    display: none; /* Hide default arrow in WebKit */
+}
+
+.help-accordion summary::after {
+    content: "expand_more";
+    font-family: 'Material Symbols Outlined';
+    font-size: 1.25rem;
+    transition: transform var(--transition);
+}
+
+.help-accordion[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.help-content {
+    padding: 0.75rem 1rem 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.help-accordion[open] .help-content {
+    border-top-color: color-mix(in srgb, var(--md-sys-color-info) 25%, transparent);
+}

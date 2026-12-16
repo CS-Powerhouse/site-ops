@@ -1,0 +1,211 @@
+// Routed-view wrappers, inline banners, base table, error panel, two-column splits.
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+/* ==========================================
+   Layout primitives & inline banners
+   ========================================== */
+
+.app-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Generic routed-view wrapper (detail, add/edit, admin). */
+.view {
+    display: block;
+}
+
+/* Column of stacked cards inside .form-grid. */
+.form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.site-details-top-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.site-details-header-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: $radius-container;
+}
+
+/* Slug beneath a card title. The row layout has .row-slug-text; this is the
+   grid/compact equivalent so both card modes read the same.
+   Scoped to .card-title to outrank the generic `.card-title span` rule, which
+   otherwise forces these back to 0.875rem body text. */
+.card-title .site-slug,
+.site-slug {
+    display: block;
+    font-size: 0.72rem;
+    font-family: $font-family-mono;
+    color: var(--md-sys-color-outline);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-title .last-checked-label {
+    font-size: 0.7rem;
+    color: var(--md-sys-color-outline);
+}
+
+.site-health-badge {
+    flex-shrink: 0;
+    align-self: flex-start;
+}
+
+/* Inline banners (e.g. "Cache Cleared" after an update run). */
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: $radius-container;
+    border-left: 4px solid var(--md-sys-color-outline);
+    background-color: var(--md-sys-color-surface-variant);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.875rem;
+}
+
+.alert-info {
+    border-left-color: var(--md-sys-color-info);
+    background-color: var(--md-sys-color-info-container);
+    color: var(--md-sys-color-on-info-container);
+}
+
+.alert-success {
+    border-left-color: var(--md-sys-color-success);
+    background-color: var(--md-sys-color-success-container);
+    color: var(--md-sys-color-on-success-container);
+}
+
+.alert-warning {
+    border-left-color: var(--md-sys-color-warning);
+    background-color: var(--md-sys-color-warning-container);
+    color: var(--md-sys-color-on-warning-container);
+}
+
+.alert-error {
+    border-left-color: var(--md-sys-color-error);
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+}
+
+/* Base table used where a component isn't on the .site-table layout. */
+.md-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.md-table th,
+.md-table td {
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.md-table th {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface-variant);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+// Rows are separated by the stripe, not a border (the drive's "Rows alternate").
+.md-table tbody tr {
+    @include striped-rows;
+}
+
+/* Error boundary fallback panel */
+.error-boundary-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    padding: 3rem 2rem;
+    margin: 2rem auto;
+    max-width: 640px;
+    border-left: 4px solid var(--md-sys-color-error);
+    border-radius: $radius-container;
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+}
+
+.error-boundary-icon {
+    font-size: 3rem;
+    color: var(--md-sys-color-error);
+}
+
+.error-boundary-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.error-boundary-copy {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.error-boundary-details {
+    width: 100%;
+    max-height: 160px;
+    overflow: auto;
+    padding: 0.75rem;
+    border-radius: $radius-container;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font-family: $font-family-mono;
+    font-size: 0.75rem;
+    text-align: left;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.error-boundary-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+
+/* ==========================================
+   Two-column content splits
+   ==========================================
+   These were inline `gridTemplateColumns: "2fr 1fr"` styles, which no media
+   query could reach -- on a phone the narrow column collapsed to ~90px. */
+.split-2-1 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.split-2-1 > * {
+    min-width: 0; /* let grid children shrink instead of overflowing */
+}
+
+@media (max-width: 900px) {
+    .split-2-1 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.stack-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+}

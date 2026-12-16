@@ -1,0 +1,50 @@
+# Runtime dependencies.
+#
+# Until now these existed only inside run.bat and run_dev.bat, which meant the
+# only way to learn what this project needs was to read a Windows batch file --
+# and that list had fallen behind the code: Pillow, playwright, pydantic,
+# waitress and werkzeug are all imported and none of them were in it.
+#
+# Bounded, not pinned: at least the version the tests passed on, and below its
+# next major release. The public edition is installed by strangers, so a new
+# major of one package must not reach them untested; minor and patch releases,
+# security fixes among them, still arrive on their own. cryptography has only a
+# lower bound: it ships a new major most releases without breaking its API.
+
+flask>=3.1.3,<4
+werkzeug>=3.1.9,<4
+waitress>=3.0.2,<4
+python-dotenv>=1.2.4,<2
+pydantic>=2.14.1,<3
+paramiko>=5.1.0,<6
+pyyaml>=6.0.3,<7
+cryptography>=50.0.2
+requests>=2.34.2,<3
+urllib3>=2.8.0,<3
+
+# SQLAlchemy Core builds every query the site stores make (src/site_data/
+# tables.py), whichever database or file backs them. Its Postgres driver is in
+# requirements-estate.txt: only the estate's shared database needs it.
+sqlalchemy>=2.1.6,<3
+
+# Serializes every change to config/admin_data.json across threads and across
+# processes -- the backend, a deploy's `manage.py check`, the health dashboard
+# (src/config/admin_data_updates.py). Was only present as another package's
+# dependency.
+filelock>=4.2.4,<5
+
+# DNS lookups behind src/health/dns_check.py. A stdlib resolver can only
+# answer "what address", and the record this check exists to find is a CNAME
+# whose target no longer exists -- which needs the record type itself.
+dnspython>=2.9.0,<3
+
+# Imported lazily, inside the functions that need them, so the test suite runs
+# without either. Both are required for the features themselves: screenshot
+# capture and the image diff behind health checks.
+playwright==1.64.1
+pillow>=13.0.0,<14
+
+# Not listed: sturdykit, which runs every subprocess without a console window
+# on Windows (src/execution/, src/api/ensure_running.py). The public export
+# carries it as source beside src/ (src/public_export/vendored.py), and the
+# estate edition installs it with requirements-estate.txt.

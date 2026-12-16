@@ -1,0 +1,33 @@
+// The tone map: which status colour a row, dot or vital carries (--fleet-tone).
+
+@use './settings' as *;
+
+/* ---------------------------------------------------------------- tone map */
+
+@mixin fleet-tone($color) {
+    --fleet-tone: #{$color};
+}
+
+// The row's own verdict badge uses the shared Badge component (variant=
+// "tinted"; see Badge.jsx and .badge-tinted* in index.scss), which reads the
+// same --md-sys-color-* tokens directly rather than through --fleet-tone.
+// row/dot/vital stay on the mixin: neither is a status badge in its own right.
+.fleet-row--ok,
+.fleet-dot--ok,
+.fleet-vital--ok { @include fleet-tone(var(--md-sys-color-success)); }
+
+.fleet-row--warn,
+.fleet-dot--warn,
+.fleet-vital--warn { @include fleet-tone(var(--md-sys-color-warning)); }
+
+.fleet-row--danger,
+.fleet-dot--danger,
+.fleet-vital--danger { @include fleet-tone(var(--md-sys-color-error)); }
+
+.fleet-row--info,
+.fleet-dot--info,
+.fleet-vital--info { @include fleet-tone(var(--md-sys-color-info)); }
+
+.fleet-row--muted,
+.fleet-dot--muted,
+.fleet-vital--muted { @include fleet-tone(var(--md-sys-color-outline)); }

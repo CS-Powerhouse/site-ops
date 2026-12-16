@@ -1,0 +1,244 @@
+// The top status banners and their collapsed phone form.
+// Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+/* Top Status Container */
+.top-status-container {
+    width: 100%;
+    animation: fadeInDown 0.3s cubic-bezier(0.2, 0, 0, 1) forwards;
+    margin-bottom: 0.75rem;
+}
+
+.top-status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.35rem;
+}
+
+.top-status-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.top-status-title-icon {
+    font-size: 1.1rem;
+}
+
+.top-status-clear {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+    min-height: auto;
+}
+
+/* Running a check on every site produces one banner per site, and a stack of
+   seven pushed the whole fleet below the fold -- the notifications about the
+   work displacing the view the work was for. It scrolls within a fixed budget
+   instead: still readable, never the tallest thing on screen.
+
+   Three columns on desktop/tablet: a banner is a short status line, not
+   content that needs the full page width, and a grid with fixed columns
+   packs new banners in left-to-right rather than each one claiming a row
+   to itself. Below 640px there isn't room for three, so it drops back to
+   one column (a banner's own width already stacks it top-to-bottom). */
+.top-status-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+    max-height: 132px;
+    overflow-y: auto;
+    padding-right: 0.2rem;
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.top-status-banner {
+    display: flex;
+    flex-direction: column;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+    border-radius: $radius-container;
+    border-left: 4px solid;
+    background-color: var(--md-sys-color-surface);
+    position: relative;
+    transition: var(--transition);
+
+    // Row shading first (background-color), status tint painted on top of it
+    // as a flat background-image so both stay visible together -- see the
+    // comment on getStatusStyle in TopStatusContainer.jsx for why the tint
+    // isn't just an inline backgroundColor.
+    //
+    // Three banners share a visual row on desktop/tablet, so the shaded rows
+    // are items 4-6, 10-12, 16-18 ... (every second group of three). Below
+    // 640px the grid drops to one column, so a "row" is one item and the
+    // shading switches to plain even/odd.
+    &:nth-child(6n+4), &:nth-child(6n+5), &:nth-child(6n+6) {
+        background-color: var(--md-sys-color-surface-container);
+    }
+
+    @media (max-width: 640px) {
+        &:nth-child(6n+4), &:nth-child(6n+5), &:nth-child(6n+6) {
+            background-color: transparent;
+        }
+        &:nth-child(even) {
+            background-color: var(--md-sys-color-surface-container);
+        }
+    }
+}
+
+.top-status-banner--success { background-image: linear-gradient(color-mix(in srgb, var(--md-sys-color-success) 8%, transparent), color-mix(in srgb, var(--md-sys-color-success) 8%, transparent)); }
+.top-status-banner--error { background-image: linear-gradient(color-mix(in srgb, var(--md-sys-color-error) 8%, transparent), color-mix(in srgb, var(--md-sys-color-error) 8%, transparent)); }
+.top-status-banner--warning { background-image: linear-gradient(color-mix(in srgb, var(--md-sys-color-warning) 8%, transparent), color-mix(in srgb, var(--md-sys-color-warning) 8%, transparent)); }
+.top-status-banner--info { background-image: linear-gradient(color-mix(in srgb, var(--md-sys-color-info) 8%, transparent), color-mix(in srgb, var(--md-sys-color-info) 8%, transparent)); }
+.top-status-banner--process { background-image: linear-gradient(color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent), color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent)); }
+
+
+.top-status-banner-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.top-status-banner-summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.top-status-banner-icon {
+    font-size: 1.25rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.top-status-banner-body {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.top-status-banner-title {
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.top-status-banner-text {
+    word-break: break-word;
+}
+
+.top-status-banner-details {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background-color: var(--md-sys-color-surface-container);
+    border-radius: $radius-container;
+    font-size: 0.75rem;
+    white-space: pre-wrap;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.top-status-banner-action {
+    margin-top: 0.5rem;
+
+    .material-symbols-outlined { font-size: 16px; }
+}
+
+/* A collapsed banner at phone width (StatusBanner's `compact`): one tappable
+   line in place of the full message, so the status area stops taking most of
+   a phone screen before the page starts. */
+.top-status-banner-peek {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: $font-weight-semibold;
+    text-align: left;
+    cursor: pointer;
+
+    .top-status-banner-icon { margin-top: 0; }
+}
+
+.top-status-banner-peek-text {
+    @include text-truncate;
+    flex: 1;
+    min-width: 0;
+}
+
+.top-status-banner-toggle {
+    background: none;
+    border: none;
+    color: var(--md-sys-color-primary);
+    padding: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.top-status-banner-toggle-icon {
+    font-size: 0.9rem;
+}
+
+.top-status-banner-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+}
+
+.top-status-banner-time {
+    font-size: 0.7rem;
+    color: var(--md-sys-color-outline);
+    margin-right: 0.25rem;
+}
+
+.top-status-banner-close {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: $radius-control;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.top-status-banner-close-icon {
+    font-size: 1.1rem;
+}
+
+// A fade, not a slide: the banners appearing is news; their moving is not.
+@keyframes fadeInDown {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+}

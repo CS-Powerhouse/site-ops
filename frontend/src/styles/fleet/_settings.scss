@@ -1,0 +1,42 @@
+// The Details row's shared layout values and its tone mixin; emits no CSS. Used by the fleet/ partials.
+
+$fleet-shot-h: 62px;
+$fleet-row-pad: 0.45rem;
+
+// The Details table's columns, shared by the heading row and every site row so
+// each cell sits under its heading (SiteDetailsRow.jsx's HEADINGS, in order):
+// screens, site, health, last checked, traffic, quality, upkeep, network, CSP,
+// actions. Every track has a fixed floor, so the tracks resolve the same on
+// every row whatever its content.
+$fleet-columns:
+    142px
+    minmax(140px, 1.3fr)
+    minmax(160px, 1.8fr)
+    104px
+    minmax(84px, 0.8fr)
+    minmax(96px, 0.9fr)
+    minmax(84px, 0.8fr)
+    minmax(118px, 1fr)
+    minmax(96px, 0.8fr)
+    112px;
+// The same, less the CSP track, for an edition with no CSP browser check
+// (`fleet-row--without-csp`). The narrower layouts below place cells by area,
+// so there the CSP area is simply left empty.
+$fleet-columns-without-csp:
+    142px
+    minmax(140px, 1.3fr)
+    minmax(160px, 1.8fr)
+    104px
+    minmax(84px, 0.8fr)
+    minmax(96px, 0.9fr)
+    minmax(84px, 0.8fr)
+    minmax(118px, 1fr)
+    112px;
+// Below this the ten columns stop fitting and each row folds onto three lines,
+// its reading cells naming their own column.
+$fleet-table-min: 1320px;
+
+
+@mixin fleet-tone($color) {
+    --fleet-tone: #{$color};
+}
