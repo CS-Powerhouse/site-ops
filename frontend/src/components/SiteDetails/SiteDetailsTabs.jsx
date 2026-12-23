@@ -30,7 +30,7 @@ export default function SiteDetailsTabs({ site, activeTab, onChange, hasUpdateOf
                 <Tab name="updates" icon="update" {...tabProps}>
                     Updates
                     {hasUpdateOffers && (
-                        <Badge tone="warning" size="sm" style={{ marginLeft: "0.4rem" }}>New</Badge>
+                        <Badge tone="warning" size="sm" lowercase style={{ marginLeft: "0.4rem" }}>New</Badge>
                     )}
                 </Tab>
             )}

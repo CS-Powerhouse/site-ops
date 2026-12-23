@@ -116,16 +116,16 @@ function RecentHealthChecksCard({ siteName, snapshot }) {
     );
 }
 
-/** Configuration, server status and recent checks on the left; the latest snapshot on the right. */
+/** What the checks said on the left, above the settings that rarely change; the latest snapshot on the right. */
 export default function OverviewTab({ site, siteName, snapshot, server, hasRunningTask, onEnlarge }) {
     const isReady = site.status === "Ready";
     return (
         <div className="split-2-1">
             <div className="stack-column">
-                <SiteConfigurationCard site={site} server={server} />
+                <RecentHealthChecksCard siteName={siteName} snapshot={snapshot} />
                 {isReady && isWordPress(site) && <GitIntegrationCard server={server} hasRunningTask={hasRunningTask} />}
                 {isReady && isStaticSite(site) && <ServerHealthCard server={server} hasRunningTask={hasRunningTask} />}
-                <RecentHealthChecksCard siteName={siteName} snapshot={snapshot} />
+                <SiteConfigurationCard site={site} server={server} />
             </div>
             <div>
                 <LatestSnapshotCard site={site} siteName={siteName} snapshot={snapshot} hasRunningTask={hasRunningTask} onEnlarge={onEnlarge} />

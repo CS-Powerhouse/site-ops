@@ -100,7 +100,7 @@ Click a site's name to open its page.
 It shows what was found, the latest screenshots at desktop and phone size, and earlier checks.
 Click a check in **Recent Health Checks** for its full report.
 
-![One site's page: a broken link reported at the top, its settings, the latest desktop and mobile screenshots, and its recent checks](site.png)
+![One site's page: a broken link reported at the top, its recent checks, the latest desktop and mobile screenshots, and its settings](site.png)
 
 Fix findings from the top down. Each one says what a visitor would hit.
 
@@ -119,7 +119,8 @@ The step after that, email alerts, is set up once from a terminal: `python manag
 
 ## 9. Keep it running, and checking
 
-- Site Ops checks every site five minutes after it opens, then every six hours, while it is open.
+- The first round of checks starts five minutes after you first open Site Ops, then every six hours while it is open.
+  If you close it and open it again, the next round runs when it is due.
 - **Check** on a row checks that site now. **Check overdue sites** checks every site not checked in three days.
 - **Details**, **Full card** and **Compact** change the layout, not the results.
 - The bulb in the header switches between light, dark and your system's theme.
@@ -134,6 +135,7 @@ The step after that, email alerts, is set up once from a terminal: `python manag
 - **Stop:** Start menu, **Stop CS Powerhouse Site Ops**. **Start** opens it again.
 - **Upgrade:** stop Site Ops, download the new release, and run its installer.
   Your sites, history, settings and stored passwords are kept.
+- **Go back to an earlier version:** the same, with that version's zip. The README's "Updating and uninstalling" has the details.
 - **Uninstall:** Start menu, **Uninstall CS Powerhouse Site Ops**.
   It keeps your sites and settings, so installing again picks them up.
   To remove those too, run `python installer/site_ops_installer.py uninstall --remove-data` in the install folder.

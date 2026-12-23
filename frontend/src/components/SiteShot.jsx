@@ -10,7 +10,7 @@ import { useObjectUrl } from "../hooks/useObjectUrl";
  * has never run and a check whose browser probe failed look identical in a
  * placeholder, and only one of them is fixed by pressing Check.
  */
-export default function SiteShot({ siteName, checkId, device, probeError, onEnlarge, className = "" }) {
+export default function SiteShot({ siteName, checkId, hasScreenshots, device, probeError, onEnlarge, className = "" }) {
     const [url, setUrl] = useObjectUrl();
     // Until the fetch answers, "No image stored" would be a guess, and a screenshot of
     // a freshly checked site said it while the image was still on its way (11/27/2026).
@@ -18,7 +18,7 @@ export default function SiteShot({ siteName, checkId, device, probeError, onEnla
 
     useEffect(() => {
         let cancelled = false;
-        if (!checkId) {
+        if (!checkId || !hasScreenshots) {
             setUrl(null);
             setLoading(false);
             return undefined;
@@ -35,7 +35,7 @@ export default function SiteShot({ siteName, checkId, device, probeError, onEnla
             }
         })();
         return () => { cancelled = true; };
-    }, [siteName, checkId, device, setUrl]);
+    }, [siteName, checkId, hasScreenshots, device, setUrl]);
 
     if (url) {
         return (

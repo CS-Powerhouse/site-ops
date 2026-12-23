@@ -7,4 +7,4 @@ with the same number (`tests/unit/test_app_version.py` fails when they differ).
 from __future__ import annotations
 
 #: The released version. Early preview: 0.x means anything may still change.
-APP_VERSION = "0.1.2"
+APP_VERSION = "0.1.3"

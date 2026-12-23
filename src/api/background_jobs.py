@@ -8,7 +8,7 @@ jobs in `estate_jobs.py`: this machine's line monitor and the crawler census
 the order reconciliation for the estate's own checkout package, and the restart
 onto new commits (which needs a git checkout; an exported tree has none).
 Until 11/26/2026 the public edition started all of them too, each failing or
-finding nothing on a buyer's machine (`docs/active/public-edition.md`, Phase 4).
+finding nothing on anyone else's machine.
 """
 from __future__ import annotations
 

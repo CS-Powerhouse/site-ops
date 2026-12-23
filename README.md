@@ -34,7 +34,7 @@ reported as the sites').
 Free, under the MIT license (`LICENSE`); the packages it runs on, and their
 licenses, are listed in `THIRD_PARTY_NOTICES.md` (the two typefaces the dashboard serves itself are under the SIL Open Font License; their text is in `static/FONT_LICENSES.txt`).
 
-Version 0.1.2 works end to end, but expect rough edges; what changed is in `CHANGELOG.md`.
+Version 0.1.3 works end to end, but expect rough edges; what changed is in `CHANGELOG.md`.
 
 ## What it looks like
 
@@ -80,7 +80,13 @@ lets Site Ops do and what you give up without it.
 
 Download this folder (the release zip, or `git clone`) and run the installer.
 It needs nothing installed beforehand except Python 3.12 or newer, and it
-offers to install that for you.
+offers to install that for you. To check the zip arrived intact, compare the
+SHA-256 on its release page with what this prints (on Linux, `sha256sum`; on
+macOS, `shasum -a 256`):
+
+```
+certutil -hashfile site-ops-<version>.zip SHA256
+```
 
 - **Windows:** double-click **Install CS Powerhouse Site Ops.cmd**.
 - **Linux, and macOS (untested):** in a terminal, `sh install.sh` from this folder.
@@ -196,9 +202,10 @@ minutes in the dashboard: adding a site, its first check, and how to read what
 it found.
 
 The schedule runs only while the dashboard does: the first round of checks
-starts five minutes after it opens, then every six hours
+starts five minutes after you first open it, then every six hours
 (`HEALTH_SWEEP_INTERVAL_HOURS=<hours>` in `config/.env` changes that). Close it
-and nothing is checked until it runs again. To check without leaving it open,
+and nothing is checked; open it again and the next round runs when it is due,
+never sooner than five minutes after opening. To check without leaving it open,
 have your system's scheduler run `python manage.py health-check` instead.
 
 It serves only this machine (`127.0.0.1`); nothing else on your network can
@@ -307,6 +314,16 @@ everything stored.
 Ops closed (it says so if it is not). It replaces the program and keeps your
 sites, history, settings and stored passwords, then starts the dashboard.
 
+**Go back to an earlier version:** make a backup first (below), stop Site Ops,
+download that version's zip from this repository's Releases page and run its
+installer. Your sites, history, settings and stored passwords are kept. Going
+from 0.1.3 back to 0.1.2 was tested, and both use the same files. The earliest
+version you can go back to is 0.1.2.
+
+**Back up:** in the dashboard, **Admin > Backups > Create Backup** saves your
+sites, settings and encrypted passwords. It leaves out `config/.env`, which
+holds the key that opens those passwords, so copy that file somewhere safe too.
+
 **Uninstall:** **Uninstall CS Powerhouse Site Ops** in the Start menu (or
 `python installer/site_ops_installer.py uninstall` in the install folder). It
 removes the program, the Start menu entries and the private Python environment, and **keeps your sites, history and
@@ -327,7 +344,8 @@ Report a problem or ask a question in this repository's GitHub issues. They
 are read, but a reply is not promised: this is maintained by one person.
 Say which version you run: it is at the bottom of the dashboard, or run
 `python manage.py --version`. A security problem goes through the private
-route in `SECURITY.md`, not a public issue.
+route in `SECURITY.md`, not a public issue. Bug reports are welcome; please
+open an issue before sending code.
 
 ## Where your data lives
 

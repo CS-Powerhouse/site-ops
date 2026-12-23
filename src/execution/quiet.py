@@ -4,6 +4,9 @@ A process with no console (pythonw.exe, a scheduled task) or one started by a to
 (git's pre-push hook) can have an invalid stdin handle. A child that inherits it fails to start on Windows with
 `[WinError 6] The handle is invalid`, so every local command failed (the pre-push gate, 12/10/2026). Nothing here
 reads a child's stdin unless the caller asks for a pipe or passes `input=`, so the default is the null device.
+
+A `timeout` is a real limit: sturdykit stops the whole tree, and gives up on output a grandchild keeps open
+(v0.1.1; found here on 12/22/2026).
 """
 from __future__ import annotations
 
@@ -14,6 +17,7 @@ from sturdykit import quiet as _quiet
 
 NO_WINDOW = _quiet.NO_WINDOW
 NEW_PROCESS_GROUP = _quiet.NEW_PROCESS_GROUP
+stop_and_collect = _quiet.stop_and_collect
 
 
 def _with_stdin(kwargs: dict[str, Any]) -> dict[str, Any]:

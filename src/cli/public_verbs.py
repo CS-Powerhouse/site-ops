@@ -2,8 +2,7 @@
 
 Kept apart from `estate_verbs.py`, which the router loads only in the estate
 edition (`verb_editions.py`), so the public edition never imports an estate
-verb's module and the export can leave those modules out
-(`docs/active/public-edition.md`, Phase 4).
+verb's module and the export can leave those modules out.
 """
 from __future__ import annotations
 

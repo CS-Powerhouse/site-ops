@@ -2,9 +2,11 @@ import React, { useEffect, useState } from "react";
 import { Badge } from "../Badge";
 import { formatDateTime } from "../../utils/formatDate";
 import { plural } from "../../utils/plural";
+import FilterChips from "../filters/FilterChips";
 
 const MUTED = { color: "var(--md-sys-color-outline)" };
 const OUTCOME_TONE = { accepted: "success", failed: "error", refused: "warning" };
+const OUTCOMES = ["accepted", "failed", "refused"];
 const KINDS = ["form-alert", "form-confirmation", "booking-invite", "resume-link", "follow-up-alert", "quote-alert", "receipt", "sale-alert", "portal-verify", "portal-reset", "portal-code", "portal-invite", "portal-delete-link", "portal-email-change", "portal-notice", "unclassified"];
 
 /** One message's row: when, outcome, kind, who (masked unless looked up whole), subject, and what caused it. */
@@ -12,42 +14,43 @@ function MailRow({ row }) {
     const pointer = row.trigger_type ? `${row.trigger_type}${row.trigger_ref ? `: ${row.trigger_ref}` : ""}` : "";
     return (
         <tr>
-            <td>{formatDateTime(new Date(row.sent_epoch * 1000), "?")}</td>
-            <td><Badge tone={OUTCOME_TONE[row.outcome] || "neutral"} size="sm">{row.outcome}</Badge></td>
-            <td>{row.kind}{row.source === "portal" ? <span style={MUTED}> (portal)</span> : null}</td>
-            <td>{row.recipient_erased ? <em style={MUTED}>erased</em> : row.recipient}</td>
-            <td>{row.subject}</td>
-            <td style={MUTED}>{pointer}</td>
-            <td style={MUTED}>{row.error}</td>
+            <td data-label="Sent (UTC)">{formatDateTime(new Date(row.sent_epoch * 1000), "?")}</td>
+            <td data-label="Outcome"><Badge tone={OUTCOME_TONE[row.outcome] || "neutral"} size="sm" lowercase>{row.outcome}</Badge></td>
+            <td data-label="Kind">{row.kind}{row.source === "portal" ? <span style={MUTED}> (portal)</span> : null}</td>
+            <td data-label="To">{row.recipient_erased ? <em style={MUTED}>erased</em> : row.recipient}</td>
+            <td data-label="Subject">{row.subject}</td>
+            <td data-label="Caused by" style={MUTED}>{pointer}</td>
+            <td data-label="Problem" style={MUTED}>{row.error}</td>
         </tr>
     );
 }
 
-function Filters({ mail }) {
-    const { filters, setFilters, load, loading } = mail;
-    const set = (name) => (event) => setFilters({ ...filters, [name]: event.target.value });
+/** The server's export takes one kind and one outcome, so a chip pressed replaces the one before it. */
+function FilterRow({ label, values, chosen, onChoose }) {
     return (
-        <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", alignItems: "flex-end", marginTop: "1rem" }}>
-            <label className="form-group compact">Kind
-                <select className="form-control" value={filters.kind} onChange={set("kind")}>
-                    <option value="">All kinds</option>
-                    {KINDS.map((kind) => <option key={kind} value={kind}>{kind}</option>)}
-                </select>
-            </label>
-            <label className="form-group compact">Outcome
-                <select className="form-control" value={filters.outcome} onChange={set("outcome")}>
-                    <option value="">Any</option>
-                    <option value="accepted">accepted</option>
-                    <option value="failed">failed</option>
-                    <option value="refused">refused</option>
-                </select>
-            </label>
-            <label className="form-group compact">Since
-                <input className="form-control" type="date" value={filters.since} onChange={set("since")} />
-            </label>
-            <button className="md-button md-button-primary" onClick={() => load()} disabled={loading}>
-                <span className="material-symbols-outlined">refresh</span> Show messages
-            </button>
+        <FilterChips
+            label={label}
+            options={values.map((value) => ({ id: value, label: value }))}
+            selected={chosen ? [chosen] : []}
+            onChange={(next) => onChoose(next.at(-1) || "")}
+        />
+    );
+}
+
+function Filters({ mail }) {
+    const { filters, choose, setFilters, load, loading, kindsOffered } = mail;
+    return (
+        <div className="mail-filters">
+            <FilterRow label="Outcome" values={OUTCOMES} chosen={filters.outcome} onChoose={(outcome) => choose({ outcome })} />
+            <FilterRow label="Kind" values={kindsOffered || KINDS} chosen={filters.kind} onChoose={(kind) => choose({ kind })} />
+            <div className="mail-filters-since">
+                <label className="form-group compact">Since
+                    <input className="form-control" type="date" value={filters.since} onChange={(event) => setFilters({ ...filters, since: event.target.value })} />
+                </label>
+                <button className="md-button md-button-primary" onClick={() => load()} disabled={loading}>
+                    <span className="material-symbols-outlined">refresh</span> Show messages
+                </button>
+            </div>
         </div>
     );
 }
@@ -96,12 +99,14 @@ function Answer({ mail }) {
                 {result.shown} of {plural(result.total, "message")}, newest first{result.masked ? "" : " (addresses shown whole)"}.
             </p>
             {(result.notes || []).map((note) => <p key={note} role="status" style={MUTED}>{note}</p>)}
-            <table className="md-table">
-                <thead>
-                    <tr><th>Sent (UTC)</th><th>Outcome</th><th>Kind</th><th>To</th><th>Subject</th><th>Caused by</th><th>Problem</th></tr>
-                </thead>
-                <tbody>{result.rows.map((row) => <MailRow key={row.id} row={row} />)}</tbody>
-            </table>
+            <div className="stack-table-wrap stack-table-wrap--wide">
+                <table className="md-table stack-table">
+                    <thead>
+                        <tr><th>Sent (UTC)</th><th>Outcome</th><th>Kind</th><th>To</th><th>Subject</th><th>Caused by</th><th>Problem</th></tr>
+                    </thead>
+                    <tbody>{result.rows.map((row) => <MailRow key={row.id} row={row} />)}</tbody>
+                </table>
+            </div>
         </>
     );
 }

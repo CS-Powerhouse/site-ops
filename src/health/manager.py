@@ -42,7 +42,8 @@ from src.health.holds import HoldsReport, SiteHolds
 from src.health import severity
 from src.git.status_report import GitStatusCheck, site_git_status
 from src.health.acknowledgment_overlay import (
-    ACCEPTED_VISUAL_DIFFS_KEY, ACKNOWLEDGED_ERRORS_KEY, AcknowledgmentOverlay, load_site_acknowledgments)
+    ACCEPTED_VISUAL_DIFFS_KEY, ACKNOWLEDGED_ERRORS_KEY, AcknowledgmentOverlay, apply_acknowledgments,
+    load_site_acknowledgments)
 from src.health.report_sections import http_section, wordpress_sections
 from src.health.baseline_comparison import BaselineComparison
 from src.health.health_history import HealthHistory
@@ -52,8 +53,8 @@ from src.logging.logger import logger
 from src.config.site_kind import is_static, is_wordpress
 
 #: What each edition republishes once a site's report is recorded: in the estate, the
-#: estate-wide snapshot another app reads (`estate_publishing.write_snapshot`); a buyer
-#: has no such reader, so the public edition publishes nothing.
+#: estate-wide snapshot another app reads (`estate_publishing.write_snapshot`); the public
+#: edition has no such reader, so it publishes nothing.
 _AFTER_REPORT = MappingProxyType({
     Edition.PUBLIC: (),
     Edition.ESTATE: (EstateHook("src.health.estate_publishing", "write_snapshot"),),
@@ -318,7 +319,7 @@ class HealthCheckManager:
 
         # 3. Merge per-site acknowledgments into the error list
         acknowledged_errors = self._load_acknowledged_errors()
-        browser_res["console_errors"] = self._apply_acknowledgments(
+        browser_res["console_errors"] = apply_acknowledgments(
             browser_res.get("console_errors", []), acknowledged_errors
         )
 
@@ -433,7 +434,7 @@ class HealthCheckManager:
     def acknowledgment_overlay(self) -> AcknowledgmentOverlay:
         """This site's acknowledged console errors and accepted diffs, ready to re-grade a stored report."""
         return AcknowledgmentOverlay(self._load_acknowledged_errors(), self._load_accepted_visual_diffs(),
-                                     self._apply_acknowledgments)
+                                     apply_acknowledgments)
 
     def get_health_check_by_id(self, check_id: str) -> Optional[Dict[str, Any]]:
         """
@@ -447,35 +448,3 @@ class HealthCheckManager:
 
     def _load_acknowledged_errors(self) -> List[Dict[str, Any]]:
         return load_site_acknowledgments(ACKNOWLEDGED_ERRORS_KEY, self.site_name)
-
-    def _apply_acknowledgments(
-        self, errors: List[Dict[str, Any]], acknowledged: List[Dict[str, Any]]
-    ) -> List[Dict[str, Any]]:
-        """Override severity to ``'ignored'`` for errors whose fingerprint is acknowledged.
-
-        Acknowledged errors are still surfaced in the report — they just no longer
-        contribute to the overall health status.
-
-        Args:
-            errors: Enriched console error list from ``ConsoleErrorClassifier.enrich()``.
-            acknowledged: Per-site acknowledgment list loaded from admin_data.json.
-
-        Returns:
-            Updated error list with severity overridden where applicable.
-        """
-        ack_fingerprints: Dict[str, Dict[str, Any]] = {
-            ack["fingerprint"]: ack for ack in acknowledged if "fingerprint" in ack
-        }
-        updated = []
-        for err in errors:
-            fingerprint = err.get("fingerprint", "")
-            if fingerprint in ack_fingerprints and err.get("severity") != "ignored":
-                err = dict(err)
-                err["severity"] = "ignored"
-                err["suppression_source"] = "acknowledged"
-                err["suppression_reason"] = ack_fingerprints[fingerprint].get(
-                    "reason", "Acknowledged by operator"
-                )
-                err["acknowledged_at"] = ack_fingerprints[fingerprint].get("acknowledged_at")
-            updated.append(err)
-        return updated

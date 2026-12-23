@@ -137,3 +137,17 @@
     display: flex;
     gap: $space-2;
 }
+
+.mail-filters {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    margin-top: $space-4;
+}
+
+.mail-filters-since {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: $space-4;
+}

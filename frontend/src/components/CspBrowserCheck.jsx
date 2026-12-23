@@ -10,7 +10,8 @@ import {
 const VERDICT_BADGE_TONE = { ok: "success", warn: "warning", muted: "neutral" };
 
 const SiteResultTable = ({ caption, sites }) => (
-    <table className="md-table notice-table">
+    <div className="stack-table-wrap">
+    <table className="md-table notice-table stack-table">
         <caption>{caption}</caption>
         <thead>
             <tr>
@@ -27,24 +28,26 @@ const SiteResultTable = ({ caption, sites }) => (
                 const outcome = presentSiteOutcome(site);
                 return (
                     <tr key={site.site}>
-                        <td>{site.site}{site.origin ? <div className="notice-table-sub">{site.origin}</div> : null}</td>
-                        <td><Badge size="sm" lowercase tone={outcome.tone === "ok" ? "success" : "error"}>{outcome.label}</Badge></td>
-                        <td>{site.pages_checked}</td>
-                        <td>{site.violations}</td>
-                        <td>{site.refused_requests}</td>
-                        <td>{site.could_not_run || "—"}</td>
+                        <td data-label="Site">{site.site}{site.origin ? <div className="notice-table-sub">{site.origin}</div> : null}</td>
+                        <td data-label="Result"><Badge size="sm" lowercase tone={outcome.tone === "ok" ? "success" : "error"}>{outcome.label}</Badge></td>
+                        <td data-label="Pages">{site.pages_checked}</td>
+                        <td data-label="Violations">{site.violations}</td>
+                        <td data-label="Refused">{site.refused_requests}</td>
+                        <td data-label="Detail">{site.could_not_run || "—"}</td>
                     </tr>
                 );
             })}
         </tbody>
     </table>
+    </div>
 );
 
 const FindingTable = ({ sites }) => {
     const rows = sites.flatMap((site) => site.findings.map((finding, i) => ({ key: `${site.site}-${i}`, site: site.site, ...finding })));
     if (rows.length === 0) return null;
     return (
-        <table className="md-table notice-table">
+        <div className="stack-table-wrap">
+        <table className="md-table notice-table stack-table">
             <caption>Findings</caption>
             <thead>
                 <tr>
@@ -56,13 +59,14 @@ const FindingTable = ({ sites }) => {
             <tbody>
                 {rows.map((row) => (
                     <tr key={row.key}>
-                        <td>{row.site}</td>
-                        <td>{row.page ? <code>{row.page}</code> : "—"}</td>
-                        <td>{row.text}</td>
+                        <td data-label="Site">{row.site}</td>
+                        <td data-label="Page">{row.page ? <code>{row.page}</code> : "—"}</td>
+                        <td data-label="Finding">{row.text}</td>
                     </tr>
                 ))}
             </tbody>
         </table>
+        </div>
     );
 };
 

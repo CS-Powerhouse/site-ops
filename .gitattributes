@@ -1,5 +1,5 @@
-# Each of these runs on the machine that receives it, so its line endings are fixed here.
-install.sh text eol=lf
-installer/*.sh text eol=lf
+# A download and a clone hold the same bytes, on every machine: LF, except the files Windows itself runs.
+* text=auto eol=lf
+*.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf

@@ -7,7 +7,7 @@ import { navigate } from "../../utils/navigation";
 import { filterConfiguredSites } from "./siteSearch";
 import { isStaticSite } from "../../utils/siteHelpers";
 
-const STATUS_BADGE = { Ready: "badge-success", Archived: "badge-neutral" };
+const STATUS_BADGE = { Archived: "badge-neutral" };
 const STATUSES = ["Ready", "In Progress", "Archived"];
 
 function ConfiguredSiteRow({ site, onToggleArchive, onDelete }) {
@@ -18,20 +18,21 @@ function ConfiguredSiteRow({ site, onToggleArchive, onDelete }) {
                 <strong className="site-table-name">{site.display_name}</strong>
                 <code className="site-table-meta">{site.site_name}</code>
                 {site.ownership === "client" && (
-                    <span className="badge badge-info badge-sm site-ownership-badge" title="Hosted for a client">client</span>
+                    <span className="badge badge-info badge-sm badge-lowercase site-ownership-badge" title="Hosted for a client">client</span>
+                )}
+                {/* Ready is the ordinary state, so only the others are said. */}
+                {site.status !== "Ready" && (
+                    <span className={`badge badge-sm site-ownership-badge ${STATUS_BADGE[site.status] || "badge-warning"}`}>{site.status || "Unknown"}</span>
                 )}
             </td>
-            <td className="site-table-cell">
+            <td className="site-table-cell" data-label="Address">
                 {site.health_check_url ? (
                     <a href={site.health_check_url} target="_blank" rel="noopener noreferrer" className="site-link">{site.health_check_url}</a>
                 ) : (
                     <span className="site-table-muted">Not configured</span>
                 )}
             </td>
-            <td className="site-table-cell site-table-cell-center">
-                <span className={`badge ${STATUS_BADGE[site.status] || "badge-warning"}`}>{site.status || "Unknown"}</span>
-            </td>
-            <td className="site-table-cell site-table-code">
+            <td className="site-table-cell site-table-code" data-label="Server login and folder">
                 {/* The folder a site is served from: a static site has no
                     wp_path, so this column used to be blank for every site (3.L). */}
                 {site.ssh_host ? (
@@ -153,13 +154,12 @@ export default function ConfiguredSitesTab({ sites, loading, onChanged, confirm 
                     <span className="material-symbols-outlined status-panel-icon spin">progress_activity</span>
                 </div>
             ) : (
-                <div className="site-table-wrapper">
-                    <table className="md-table site-table">
+                <div className="site-table-wrapper stack-table-wrap">
+                    <table className="md-table site-table stack-table">
                         <thead>
                             <tr>
                                 <th>Site Title & Slug</th>
                                 <th>Health URL / Domain</th>
-                                <th className="site-table-col-center">Status</th>
                                 <th>Server login / Folder</th>
                                 <th className="site-table-col-action">Actions</th>
                             </tr>
@@ -167,7 +167,7 @@ export default function ConfiguredSitesTab({ sites, loading, onChanged, confirm 
                         <tbody>
                             {shown.length === 0 ? (
                                 <tr>
-                                    <td colSpan="5" className="empty-table-message">No configured sites match your criteria.</td>
+                                    <td colSpan="4" className="empty-table-message">No configured sites match your criteria.</td>
                                 </tr>
                             ) : (
                                 shown.map((site) => (

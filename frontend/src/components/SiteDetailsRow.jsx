@@ -110,6 +110,7 @@ export default function SiteDetailsRow({ site, cspEntry, showCsp = true, onViewD
                 <SiteShot
                     siteName={fleetState.slug}
                     checkId={fleetState.checkId}
+                    hasScreenshots={fleetState.hasScreenshots}
                     device="desktop"
                     probeError={fleetState.probeError}
                     onEnlarge={onEnlarge}
@@ -118,6 +119,7 @@ export default function SiteDetailsRow({ site, cspEntry, showCsp = true, onViewD
                 <SiteShot
                     siteName={fleetState.slug}
                     checkId={fleetState.checkId}
+                    hasScreenshots={fleetState.hasScreenshots}
                     device="mobile"
                     probeError={fleetState.probeError}
                     onEnlarge={onEnlarge}

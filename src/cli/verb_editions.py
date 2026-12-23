@@ -5,10 +5,9 @@ and `estate_verbs.py`, what needs the estate (a shared data folder file another
 app reads, the shared database, a checkout of the deploy tool, the portal
 service, the operator's own accounts, the dormant WordPress git verbs). The
 public edition loads only the first, so `manage.py --help` lists only what can
-work on the buyer's machine, naming an estate verb is argparse's "invalid
+work on any machine, naming an estate verb is argparse's "invalid
 choice", and no estate verb's module is imported at all -- which is what lets
-the public export leave those modules out (`docs/active/public-edition.md`,
-Phases 2 and 4).
+the public export leave those modules out.
 
 The estate module is loaded by name (`src/config/estate_hook.py`), never imported here: a static walk of the
 public edition's imports (`src/public_export/import_closure.py`) must not reach

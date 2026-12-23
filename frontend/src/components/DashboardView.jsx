@@ -3,13 +3,15 @@ import SiteGrid from "./SiteGrid";
 import AttentionStrip from "./AttentionStrip";
 import SiteStatusSummary from "./SiteStatusSummary";
 import CspBrowserCheck from "./CspBrowserCheck";
+import OpenProblems from "./OpenProblems";
 import { isSiteStale, isWordPress } from "../utils/siteHelpers";
 import { isCspCheckOffered, matchCspToSites, noticeSignature } from "../utils/cspBrowserStatus";
 import { formatDate } from "../utils/formatDate";
 import { useCspBrowserStatus } from "../hooks/useCspBrowserStatus";
+import { useOpenProblems } from "../hooks/useOpenProblems";
 import { useDismissedNotices } from "../hooks/useDismissedNotices";
 import { HEALTH_CHECK_STALE_DAYS } from "../utils/siteStaleness";
-import { selectFleetSites } from "../utils/fleetStatus";
+import { describeFleet, selectFleetSites } from "../utils/fleetStatus";
 import { useQueryListFilter } from "../hooks/useQueryListFilter";
 import { navigate } from "../utils/navigation";
 
@@ -48,6 +50,7 @@ export default function DashboardView({ sites, loading, onRefresh, onCheckStale,
     const onToggleStale = () => setUpdatesFilter(staleOnly ? [] : ["stale"]);
     const [healthFilter, applyHealthFilter] = useQueryListFilter("status");
     const csp = useCspBrowserStatus();
+    const problems = useOpenProblems(sites);
     const notices = useDismissedNotices();
     const cspMatch = matchCspToSites(csp.status, sites);
     // A read failure is one notice a day, so dismissing it does not hide the next day's.
@@ -78,7 +81,7 @@ export default function DashboardView({ sites, loading, onRefresh, onCheckStale,
                     <h2>Site Cards</h2>
                     {/* The kind split is only news once a WordPress site is registered again. */}
                     <div className="page-subtitle">
-                        {sites.length} registered
+                        Which of your sites need attention, worst first: {describeFleet(sites)}
                         {wordpressCount > 0 && ` · ${wordpressCount} WordPress · ${sites.length - wordpressCount} static`}
                     </div>
                 </div>
@@ -113,6 +116,7 @@ export default function DashboardView({ sites, loading, onRefresh, onCheckStale,
                 <SiteStatusSummary sites={sites} staleOnly={staleOnly} onToggleStale={onToggleStale} />
                 <AttentionStrip sites={sites} shownCount={shown.length} selected={healthFilter} onChange={applyHealthFilter} />
             </div>
+            <OpenProblems report={problems.report} failed={problems.failed} />
             {showCspNotice && (
                 <CspBrowserCheck
                     status={csp.status}

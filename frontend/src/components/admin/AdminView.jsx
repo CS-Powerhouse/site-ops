@@ -1,5 +1,6 @@
 import React from "react";
 import api from "../../services/api";
+import { ADMIN_TABS } from "../../utils/adminTabs";
 import { followInApp } from "../../utils/navigation";
 import { showToast } from "../../services/toast";
 import AdminProfilesTab from "./AdminProfilesTab";
@@ -9,16 +10,6 @@ import AdminNotesTab from "./AdminNotesTab";
 import AdminLogsTab from "./AdminLogsTab";
 import { useCredentialProfiles } from "./useCredentialProfiles";
 import { useSystemBackups } from "./useSystemBackups";
-
-const TABS = [
-    // Activity first: a newcomer opening Admin sees what the app has done, not a
-    // form asking for SSH credentials most sites never need (fresh-reviewer pass, 11/27/2026).
-    { key: "logs", icon: "terminal", label: "Activity Logs" },
-    { key: "profiles", icon: "key", label: "Server Logins" },
-    { key: "backups", icon: "backup", label: "Configuration Backups" },
-    { key: "notes", icon: "description", label: "Admin Notes" },
-    { key: "maintenance", icon: "delete_sweep", label: "Disk Maintenance" },
-];
 
 // The two tabs whose state is a hook rather than a self-contained component,
 // mounted only while open so each loads on opening, as every tab does.
@@ -83,8 +74,8 @@ export default function AdminView({
                 )}
             </div>
 
-            <div className="md-tabs admin-tabs" role="tablist" aria-label="Admin sections">
-                {TABS.map((tab) => (
+            <div className="md-tabs" role="tablist" aria-label="Admin sections">
+                {ADMIN_TABS.map((tab) => (
                     <button
                         key={tab.key}
                         type="button"

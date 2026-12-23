@@ -37,7 +37,7 @@ def _no_hold_source() -> HoldSource | None:
 
 
 #: Where each edition reads holds: the holds table its deploy tool writes, in the
-#: shared database (loaded by name), or, in the public edition, nowhere -- a buyer
+#: shared database (loaded by name), or, in the public edition, nowhere -- it
 #: has no such table, and an unread one would put a notice on every report.
 _HOLD_SOURCES = MappingProxyType({
     Edition.PUBLIC: _no_hold_source,

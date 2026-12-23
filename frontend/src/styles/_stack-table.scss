@@ -1,0 +1,63 @@
+// A table that becomes labelled blocks where its own box is too narrow for its
+// columns: each cell says which column it was (data-label). Sized by the box,
+// not the window, so it holds in a card, a tab or a phone alike. A table with
+// many columns asks to stack sooner with .stack-table-wrap--wide.
+// Loaded by index.scss after the site tables, whose cell rules it overrides.
+@use 'tokens' as *;
+
+@mixin stacked($wrap) {
+    #{$wrap} .stack-table.md-table,
+    #{$wrap} .stack-table.md-table caption,
+    #{$wrap} .stack-table.md-table tbody,
+    #{$wrap} .stack-table.md-table tr,
+    #{$wrap} .stack-table.md-table tbody th,
+    #{$wrap} .stack-table.md-table td {
+        display: block;
+        width: auto;
+    }
+
+    #{$wrap} .stack-table.md-table thead {
+        display: none;
+    }
+
+    #{$wrap} .stack-table.md-table tbody tr {
+        padding: $space-3 0;
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    #{$wrap} .stack-table.md-table td {
+        padding: $space-1 $space-3;
+        border: none;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    #{$wrap} .stack-table.md-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: $text-font-min;
+        color: var(--md-sys-color-outline);
+    }
+
+    // A row shows only what it has to say.
+    #{$wrap} .stack-table.md-table td:empty {
+        display: none;
+    }
+}
+
+.stack-table-wrap {
+    container-type: inline-size;
+}
+
+@container (max-width: 36rem) {
+    @include stacked('.stack-table-wrap');
+}
+
+@container (max-width: 50rem) {
+    @include stacked('.stack-table-wrap--wide');
+}
+
+// A button's label stays on one line; the column takes the room it needs.
+.stack-table .md-button {
+    white-space: nowrap;
+}

@@ -87,8 +87,10 @@ class LineReport:
                     f"{len(self.failing)} of {counted(len(self.samples), 'sample')} from {span} lost connections "
                     f"({worst.summary}), so the failure may be this end's, not the site's")
         else:
-            text = (f"this machine's line was sound: {counted(len(self.samples), 'sample')} from {span}, "
-                    f"none lost connections, so the failure is not this end's")
+            # A sample is a few connections, once a minute. On 12/22/2026 a release lost connections
+            # between samples, and the old wording said the failure was not this end's.
+            text = (f"no loss was seen on this machine's line: {counted(len(self.samples), 'sample')} from {span}, "
+                    f"none failing. They are a moment each, so a short drop between them would not show")
         if self.history_error:
             text += f" [history unreadable ({self.history_error}); judged on a sample taken now only]"
         return text

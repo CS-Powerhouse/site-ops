@@ -44,6 +44,7 @@ export default function SiteCard({ site, viewMode = "grid", onViewDetails, onReq
     // which needs an authenticated blob fetch.
     const healthSummary = site.health_summary || null;
     const latestCheckId = healthSummary?.id || null;
+    const hasScreenshots = Boolean(healthSummary?.vitals?.has_screenshots);
     // Whichever is newer: a background check this session, or the summary a
     // reload of the site list brought. The card used to keep the first value it
     // saw, so a reload never replaced a stale summary (review 2.I).
@@ -56,7 +57,7 @@ export default function SiteCard({ site, viewMode = "grid", onViewDetails, onReq
         let cancelled = false;
         let createdUrl = null;
 
-        if (!latestCheckId || viewMode !== "grid") {
+        if (!latestCheckId || !hasScreenshots || viewMode !== "grid") {
             setScreenshotUrl(null);
             return undefined;
         }
@@ -78,7 +79,7 @@ export default function SiteCard({ site, viewMode = "grid", onViewDetails, onReq
             cancelled = true;
             if (createdUrl) URL.revokeObjectURL(createdUrl);
         };
-    }, [site.site_name, latestCheckId, viewMode]);
+    }, [site.site_name, latestCheckId, hasScreenshots, viewMode]);
 
     // A static site has no core, no plugins, no themes and no WP-CLI, so it has
     // no update or vulnerability state to report. Rendering those slots for it

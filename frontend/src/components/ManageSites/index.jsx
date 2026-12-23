@@ -97,7 +97,7 @@ export default function ManageSitesView({ initialTab = "configured", onBackToDas
                 </div>
             </div>
 
-            <div className="md-tabs manage-sites-tabs" role="tablist" aria-label="Manage sites sections">
+            <div className="md-tabs" role="tablist" aria-label="Manage sites sections">
                 {tabs.map((tab) => (
                     <button
                         key={tab.key}

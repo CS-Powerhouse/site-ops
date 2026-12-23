@@ -40,8 +40,7 @@ export function useSiteSnapshot(siteName, { pollTask, activeTasks }) {
     // headless browser against the live site -- whenever the stored snapshot
     // had no screenshot, so merely opening a site's page could start a live
     // check with no indication it was happening. Site Cards dropped the same
-    // auto-backfill for the same reason (docs/retro/HANDOFF.md, "Dashboard request
-    // storm"); a check now runs only from runHealthCheck, on request.
+    // auto-backfill for the same reason; a check now runs only from runHealthCheck, on request.
     const loadSnapshot = async () => {
         setLoadingSnapshot(true);
         try {
@@ -49,7 +48,7 @@ export function useSiteSnapshot(siteName, { pollTask, activeTasks }) {
             setLatestSnapshot(data);
             setDesktopUrl(null);
             setMobileUrl(null);
-            if (data?.id) {
+            if (data?.id && data.checks?.http?.screenshots) {
                 try {
                     setDesktopUrl(URL.createObjectURL(await api.getScreenshotBlob(siteName, data.id, "desktop")));
                 } catch (e) {

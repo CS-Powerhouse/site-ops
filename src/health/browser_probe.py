@@ -3,7 +3,9 @@ import time
 import threading
 from typing import Any, Callable, Dict
 
+from src.health.ad_free_browser import launch_ad_free, new_ad_free_context
 from src.health.console_error_classifier import ConsoleErrorClassifier
+from src.health.error_text import first_line
 from src.health.page_rules import CONSOLE_ERROR_TYPES, asset_response_fails, page_answer_fails
 from src.health.site_requests import SiteRequests
 from src.logging.logger import logger
@@ -136,9 +138,10 @@ class BrowserProbe:
         try:
             with _PLAYWRIGHT_LOCK, sync_playwright() as p:
                 # 1. Desktop Screenshot & Console Logs
-                browser = p.chromium.launch(headless=True)
+                browser = launch_ad_free(p.chromium)
                 browser_started = True
-                desktop_context = browser.new_context(
+                desktop_context = new_ad_free_context(
+                    browser,
                     viewport={"width": 1280, "height": 800},
                     ignore_https_errors=not self.verify_ssl
                 )
@@ -237,7 +240,8 @@ class BrowserProbe:
                 # above are viewport-independent, and the one that is not
                 # (navigation visibility) is checked again at mobile width
                 # below, which is where a menu actually collapses.
-                tablet_context = browser.new_context(
+                tablet_context = new_ad_free_context(
+                    browser,
                     viewport={"width": 768, "height": 1024},
                     ignore_https_errors=not self.verify_ssl
                 )
@@ -248,7 +252,8 @@ class BrowserProbe:
                 tablet_context.close()
 
                 # 3. Mobile Screenshot (using iPhone viewport/UA)
-                mobile_context = browser.new_context(
+                mobile_context = new_ad_free_context(
+                    browser,
                     viewport={"width": 375, "height": 667},
                     user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1",
                     is_mobile=True,
@@ -354,5 +359,5 @@ class BrowserProbe:
             "audit": {},
             "screenshots": None,
             "error": fallback.get("error"),
-            "probe_error": f"Headless browser unavailable: {exc}",
+            "probe_error": f"Headless browser unavailable: {first_line(exc)}",
         }

@@ -29,12 +29,14 @@ $radius-pill: 999px;
 // Two sizes, no more. The status pill (health/verdict) is the larger one and
 // still stays under row height; every other pill -- a kind tag, a vital
 // reading, a maintenance tag -- uses the small one. $pill-font-min is the
-// floor for any text drawn inside a pill: below it, it stops reading at a
-// glance.
-$pill-font-status: 0.75rem;   // 12px
-$pill-pad-status: 0.15rem 0.6rem;
-$pill-font-min: 0.7rem;       // 11.2px
-$pill-pad-sm: 0.08rem 0.4rem;
+// floor for any text drawn inside a pill (12/21/2026: pills smaller,
+// non-health pills lowercase). $text-font-min is the floor for plain text
+// that only borrowed the pill floor (column headings, sub-labels, ages).
+$pill-font-status: 0.66rem;   // 10.6px
+$pill-pad-status: 0.1rem 0.5rem;
+$pill-font-min: 0.62rem;      // 9.9px
+$pill-pad-sm: 0.05rem 0.35rem;
+$text-font-min: 0.7rem;       // 11.2px
 
 // --- Breakpoints ---
 $bp-sm: 600px;

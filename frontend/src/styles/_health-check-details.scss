@@ -110,6 +110,8 @@
     overflow: hidden;
 }
 .hcd-error-card--muted { opacity: 0.75; }
+// The message keeps a readable width: the severity tag and the button wrap around it.
+.hcd-error-card .hcd-flex-1 { flex-basis: 14rem; }
 .hcd-error-card--critical { background-color: var(--md-sys-color-error-container); border-left: 4px solid var(--md-sys-color-error); }
 .hcd-error-card--warning { background-color: var(--md-sys-color-warning-container); border-left: 4px solid var(--md-sys-color-warning); }
 .hcd-error-card--ignored { background-color: var(--md-sys-color-surface-dim); border-left: 4px solid var(--md-sys-color-outline-variant); }

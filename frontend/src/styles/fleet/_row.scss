@@ -69,7 +69,7 @@
 }
 
 .fleet-heading {
-    font-size: $pill-font-min;
+    font-size: $text-font-min;
     font-weight: $font-weight-semibold;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -125,7 +125,7 @@ button.fleet-shot {
 }
 
 .fleet-shot-reason {
-    font-size: $pill-font-min;
+    font-size: $text-font-min;
     line-height: 1.1;
     padding: 0 2px;
 }
@@ -179,7 +179,6 @@ button.fleet-shot {
 // operator's eye should land on first.
 .fleet-kind {
     font-size: $pill-font-min;
-    text-transform: uppercase;
     letter-spacing: 0.04em;
     line-height: 1.3;
     padding: $pill-pad-sm;
@@ -225,7 +224,7 @@ button.fleet-shot {
 .fleet-age-exact {
     color: var(--md-sys-color-outline);
     font-family: $font-family-mono;
-    font-size: $pill-font-min;
+    font-size: $text-font-min;
 }
 
 .fleet-age--stale .fleet-age { color: var(--md-sys-color-warning); }

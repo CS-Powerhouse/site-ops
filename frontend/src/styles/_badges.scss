@@ -91,15 +91,15 @@
 
 // Per-finding severity chip (was .hcd-badge).
 .badge-solid-xs {
-    padding: 0.15rem 0.55rem;
-    font-size: 0.7rem;
+    padding: 0.1rem 0.45rem;
+    font-size: $pill-font-min;
     letter-spacing: 0.05em;
 }
 
 // The health-check report's own overall-status badge (was .hcd-status-badge).
 .badge-solid-lg {
-    padding: 0.2rem 0.7rem;
-    font-size: 0.8rem;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.72rem;
 }
 
 .badge-solid__icon { font-size: 15px; }

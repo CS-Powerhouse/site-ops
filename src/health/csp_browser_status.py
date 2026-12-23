@@ -4,7 +4,7 @@ The deploy tool's editor runs a read-only live browser check of every site for
 Content-Security-Policy, Permissions-Policy and COOP problems once a week and
 writes one status file. Site Ops is the health surface, so it shows that file.
 This module only READS it: nothing here writes the file, runs a browser or
-touches a site (the deploy tool's `docs/active/site-csp.md`, "Weekly live health check").
+touches a site.
 
 WHAT IS NEVER GUESSED. The file is only trusted when its `schema` is exactly
 `csp-browser-status/2`; an older or different schema (`csp-browser-status/1`,
@@ -18,8 +18,7 @@ Verdict, worst first: `missing`, `stale`, `attention`, `ok`.
 THE PUBLIC EDITION HAS NO SUCH FILE: nothing on a stranger's machine runs the
 deploy tool's check. There `csp_browser_status_reader()` gives `NotOffered`, whose
 one verdict, `not_offered`, tells the dashboard to leave the notice and the
-CSP column out rather than report a file that can never arrive
-(`docs/active/public-edition.md`, Phase 2).
+CSP column out rather than report a file that can never arrive.
 """
 from __future__ import annotations
 

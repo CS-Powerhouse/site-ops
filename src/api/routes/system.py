@@ -4,6 +4,7 @@ The settings backups are `system_backups.py` and the SSH connection endpoints
 `connections.py`, each its own blueprint under the same /api/system prefix.
 """
 import os
+from dataclasses import asdict
 from types import MappingProxyType
 from flask import Blueprint, current_app, request
 from src.api.auth import require_api_key
@@ -15,7 +16,9 @@ from src.config.app_version import APP_VERSION
 from src.config.design_system_switch import EXTENSION_KEY as DESIGN_SYSTEM_SWITCH
 from src.config.edition import Edition
 from src.config.estate_hook import EstateHook
-from src.config.loader import load_admin_data, load_admin_notes, save_admin_notes
+from src.config.loader import load_admin_data, load_admin_notes, load_sites_config, save_admin_notes
+from src.config.process_view import process_view
+from src.config.runtime_paths import health_log_dir
 from src.logging.log_entries import legacy_lines, parse_log_lines
 from src.logging.logger import logger
 
@@ -29,7 +32,7 @@ def _estate_coverage() -> dict:
 
 
 #: What each edition's status adds about the estate. Coverage compares the sites
-#: checked here with the estate's property registry, which a buyer does not have.
+#: checked here with the estate's property registry, which the public edition does not have.
 _EDITION_STATUS = MappingProxyType({
     Edition.PUBLIC: dict,
     Edition.ESTATE: _estate_coverage,
@@ -82,6 +85,15 @@ class SystemController:
 
     @staticmethod
     @require_api_key
+    def get_open_problems():
+        """What the latest checks report across every site, new problems apart from long-standing ones."""
+        from src.health.open_problems import OpenProblems
+        from src.health.stored_histories import StoredHistories
+        histories = StoredHistories(health_log_dir(), load_admin_data()).of(load_sites_config())
+        return ok(OpenProblems(histories).report())
+
+    @staticmethod
+    @require_api_key
     def get_mode():
         """Report what this process shows: the full app or the standalone health
         dashboard, and whether it serves the design-system page (DESIGN_SYSTEM_PAGE)."""
@@ -91,9 +103,12 @@ class SystemController:
     @staticmethod
     @require_api_key
     def get_edition():
-        """Which edition and version this is, and the kinds of site it offers to add (its default first)."""
+        """Which edition and version this is, the kinds of site it offers to add (its default first), and
+        where this machine's running processes are listed (null when this edition has no such place)."""
         edition = Edition.from_environment()
-        return ok({"edition": edition.value, "site_kinds": list(edition.site_kinds), "version": APP_VERSION})
+        view = process_view(edition)
+        return ok({"edition": edition.value, "site_kinds": list(edition.site_kinds), "version": APP_VERSION,
+                   "process_view": asdict(view) if view else None})
 
     @staticmethod
     @require_api_key
@@ -220,6 +235,7 @@ get_task_status = SystemController.get_task_status
 # Route mappings to SystemController
 system_bp.route("/status", methods=["GET"])(SystemController.get_system_status)
 system_bp.route("/csp-browser-status", methods=["GET"])(SystemController.get_csp_browser_status)
+system_bp.route("/open-problems", methods=["GET"])(SystemController.get_open_problems)
 system_bp.route("/mode", methods=["GET"])(SystemController.get_mode)
 system_bp.route("/edition", methods=["GET"])(SystemController.get_edition)
 system_bp.route("/tasks/<task_id>", methods=["GET"])(SystemController.get_task_status)

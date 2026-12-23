@@ -110,3 +110,26 @@ def load_site_acknowledgments(admin_key: str, site_name: str) -> List[Dict[str, 
                        f"Earlier acknowledgments will look withdrawn until this resolves.")
         return []
     return entries if isinstance(entries, list) else []
+
+
+def apply_acknowledgments(errors: List[Dict[str, Any]], acknowledged: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """`errors` with severity ``'ignored'`` on each one whose fingerprint is acknowledged.
+
+    Acknowledged errors still appear in the report; they no longer count toward its verdict.
+    """
+    ack_fingerprints: Dict[str, Dict[str, Any]] = {
+        ack["fingerprint"]: ack for ack in acknowledged if "fingerprint" in ack
+    }
+    updated = []
+    for err in errors:
+        fingerprint = err.get("fingerprint", "")
+        if fingerprint in ack_fingerprints and err.get("severity") != "ignored":
+            err = dict(err)
+            err["severity"] = "ignored"
+            err["suppression_source"] = "acknowledged"
+            err["suppression_reason"] = ack_fingerprints[fingerprint].get(
+                "reason", "Acknowledged by operator"
+            )
+            err["acknowledged_at"] = ack_fingerprints[fingerprint].get("acknowledged_at")
+        updated.append(err)
+    return updated

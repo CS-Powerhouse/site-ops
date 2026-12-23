@@ -8,8 +8,6 @@
  */
 export const SCREENSHOT_KINDS = ["desktop", "mobile", "desktop_diff", "mobile_diff"];
 
-const DIFF_KINDS = new Set(["desktop_diff", "mobile_diff"]);
-
 async function optional(label, load) {
     try {
         return await load();
@@ -21,8 +19,9 @@ async function optional(label, load) {
 
 export async function loadHealthReport(api, siteName, checkId) {
     const check = await api.getHealthCheck(siteName, checkId);
-    const declaredDiffs = check.checks?.http?.screenshot_diffs || {};
-    const wanted = SCREENSHOT_KINDS.filter((kind) => !DIFF_KINDS.has(kind) || declaredDiffs[kind]);
+    // Only what the check recorded: one whose browser failed part-way has none.
+    const stored = { ...check.checks?.http?.screenshots, ...check.checks?.http?.screenshot_diffs };
+    const wanted = SCREENSHOT_KINDS.filter((kind) => stored[kind]);
 
     const [acceptedDiffs, ...blobs] = await Promise.all([
         optional("accepted visual diffs", () => api.getAcceptedVisualDiffs(siteName)),

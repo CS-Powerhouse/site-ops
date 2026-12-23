@@ -51,41 +51,48 @@ export default function AdminBackupsTab({
                     No backups found. Click "Create Backup" or upload a ZIP config file.
                 </div>
             ) : (
-                <div className="backup-list">
-                    {systemBackups.map((backup) => (
-                        <div key={backup.filename} className="backup-item">
-                            <div className="backup-item-meta">
-                                <strong>{backup.filename}</strong>
-                                <span>
-                                    Created: {formatDateTime(backup.created_at)} • Size: {(backup.size_bytes / 1024).toFixed(2)} KB
-                                </span>
-                            </div>
-                            <div className="backup-item-actions">
-                                <button
-                                    className="md-button md-button-tonal"
-                                    onClick={() => handleRestoreSystemBackup(backup.filename)}
-                                    disabled={restoringSystemBackup || uploadingSystemBackup}
-                                    title="Restore configuration from this backup"
-                                >
-                                    <span className="material-symbols-outlined">restore</span> Restore
-                                </button>
-                                <button
-                                    className="md-button md-button-outlined"
-                                    onClick={() => api.downloadSystemBackup(backup.filename)}
-                                    title="Download backup file"
-                                >
-                                    <span className="material-symbols-outlined">download</span> Download
-                                </button>
-                                <button
-                                    className="md-button md-button-outlined md-button-destructive"
-                                    onClick={() => handleDeleteSystemBackup(backup.filename)}
-                                    title="Delete backup file"
-                                >
-                                    <span className="material-symbols-outlined">delete</span>
-                                </button>
-                            </div>
-                        </div>
-                    ))}
+                <div className="stack-table-wrap">
+                    <table className="md-table stack-table">
+                        <thead>
+                            <tr><th>File</th><th>Created</th><th className="admin-col-number">Size</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody>
+                            {systemBackups.map((backup) => (
+                                <tr key={backup.filename}>
+                                    <td data-label="File"><strong>{backup.filename}</strong></td>
+                                    <td data-label="Created">{formatDateTime(backup.created_at)}</td>
+                                    <td data-label="Size" className="admin-col-number">{(backup.size_bytes / 1024).toFixed(2)} KB</td>
+                                    <td>
+                                        <div className="backup-item-actions">
+                                            <button
+                                                className="md-button md-button-tonal"
+                                                onClick={() => handleRestoreSystemBackup(backup.filename)}
+                                                disabled={restoringSystemBackup || uploadingSystemBackup}
+                                                title="Restore configuration from this backup"
+                                            >
+                                                <span className="material-symbols-outlined">restore</span> Restore
+                                            </button>
+                                            <button
+                                                className="md-button md-button-outlined"
+                                                onClick={() => api.downloadSystemBackup(backup.filename)}
+                                                title="Download backup file"
+                                            >
+                                                <span className="material-symbols-outlined">download</span> Download
+                                            </button>
+                                            <button
+                                                className="md-button md-button-outlined md-button-destructive"
+                                                onClick={() => handleDeleteSystemBackup(backup.filename)}
+                                                title="Delete backup file"
+                                                aria-label={`Delete ${backup.filename}`}
+                                            >
+                                                <span className="material-symbols-outlined">delete</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </div>
             )}
         </div>

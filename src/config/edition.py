@@ -2,8 +2,7 @@
 
 THE ESTATE EDITION IS THE DEFAULT. It is what the operator runs, and everything
 `MISSION.md` describes. The public edition is the one a stranger can run with
-nothing from the estate (`MISSION.md`, "Two editions, one repository";
-`docs/active/public-edition.md`). It is not released.
+nothing from the operator's other apps.
 
 No caller branches on the edition (the public-edition rule, "Keep
 aligned as you go"). A coupling whose editions differ by a value asks this
@@ -17,7 +16,7 @@ An unknown value raises rather than falling back: a typo that quietly ran the
 estate edition on a stranger's machine would look like a working install.
 
 THE SHIPPED TREE DEFAULTS TO PUBLIC. The public export writes
-`default_edition.txt` beside this module (`src/public_export/`), so a buyer who
+`default_edition.txt` beside this module (`src/public_export/`), so a person who
 sets nothing runs the public edition. This repository never carries that file
 (`tests/unit/test_public_edition.py` fails if it does), so here the default stays
 the estate.
@@ -77,8 +76,7 @@ class Edition(enum.Enum):
         """Every `SITE_OPS_DATA_STORE` value this edition accepts, its default first.
 
         The public edition offers files only: its database store could read
-        nothing but the estate's own logins, and its migrations do not ship
-        (`docs/active/public-edition.md`, Phase 3, slice C).
+        nothing but the estate's own logins, and its migrations do not ship.
         """
         return _DATA_STORES[self]
 
@@ -90,6 +88,15 @@ class Edition(enum.Enum):
         shared data folder's publish guard and the line label's history.
         """
         return _HAS_ESTATE[self]
+
+    @property
+    def shows_design_system_page(self) -> bool:
+        """Whether the design-system page is on when `DESIGN_SYSTEM_PAGE` is unset.
+
+        It is a catalog for whoever works on the dashboard's code, so a person
+        who installed Site Ops to watch their sites is not shown it.
+        """
+        return _SHOWS_DESIGN_SYSTEM_PAGE[self]
 
     @property
     def site_kinds(self) -> tuple[str, ...]:
@@ -132,6 +139,11 @@ _DATA_STORES: dict[Edition, tuple[str, ...]] = {
 }
 
 _HAS_ESTATE: dict[Edition, bool] = {
+    Edition.ESTATE: True,
+    Edition.PUBLIC: False,
+}
+
+_SHOWS_DESIGN_SYSTEM_PAGE: dict[Edition, bool] = {
     Edition.ESTATE: True,
     Edition.PUBLIC: False,
 }

@@ -15,23 +15,29 @@ export default function AdminMaintenanceTab({ sites, handlePurgeHealthData }) {
                     No sites configured yet.
                 </div>
             ) : (
-                <div className="admin-list">
-                    {sites.map((site) => (
-                        <div key={site.site_name} className="admin-item">
-                            <div className="admin-item-meta">
-                                <strong>{site.display_name}</strong>
-                                <span>
-                                    Slug: {site.site_name} • Health Check URL: {site.health_check_url || "Not configured"}
-                                </span>
-                            </div>
-                            <button
-                                className="md-button md-button-outlined md-button-destructive"
-                                onClick={() => handlePurgeHealthData(site.site_name, site.display_name)}
-                            >
-                                <span className="material-symbols-outlined">delete_sweep</span> Purge Health History
-                            </button>
-                        </div>
-                    ))}
+                <div className="stack-table-wrap">
+                    <table className="md-table stack-table">
+                        <thead>
+                            <tr><th>Site</th><th>Slug</th><th>Health check URL</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody>
+                            {sites.map((site) => (
+                                <tr key={site.site_name}>
+                                    <td data-label="Site"><strong>{site.display_name}</strong></td>
+                                    <td data-label="Slug"><code>{site.site_name}</code></td>
+                                    <td data-label="Health check URL">{site.health_check_url || "Not configured"}</td>
+                                    <td>
+                                        <button
+                                            className="md-button md-button-outlined md-button-destructive"
+                                            onClick={() => handlePurgeHealthData(site.site_name, site.display_name)}
+                                        >
+                                            <span className="material-symbols-outlined">delete_sweep</span> Purge Health History
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </div>
             )}
         </div>

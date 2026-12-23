@@ -3,8 +3,8 @@ import ThemeToggle from "./ThemeToggle";
 import FilterChips from "./filters/FilterChips";
 
 /**
- * A live catalog of this app's own tokens and components, in the estate-wide
- * canonical section order (see the hub's DESIGN_SYSTEM.md). Color and
+ * A live catalog of this app's own tokens and components, in the shared
+ * canonical section order. Color and
  * spacing values are read from getComputedStyle at render time rather than
  * hand-typed, so this page cannot drift from index.scss without the drift
  * being visible on the page itself.
@@ -60,7 +60,7 @@ export default function DesignSystemPage() {
 
             <section id="ds-overview" style={SECTION_STYLE}>
                 <h3>Overview &amp; principles</h3>
-                <p>Own palette: Material Design 3, with the estate's role names
+                <p>Own palette: Material Design 3, with shared role names
                 aliased onto it -- <code>--bg</code>, <code>--accent</code>,
                 <code>--ok</code>/<code>--warn</code>/<code>--danger</code>,
                 <code>--info</code> and the rest resolve onto these MD3 roles
@@ -105,9 +105,7 @@ export default function DesignSystemPage() {
                 (<code>bedtime</code>) marks dark, and the existing
                 <code> .theme-system</code> colour rule marks "system" as a
                 third position rather than a fourth glyph. Material Symbols
-                stays this app's icon system elsewhere -- this is the closest
-                built-in equivalent to the estate's shared bulb/moon
-                reference (the hub's DESIGN_SYSTEM.md).</p>
+                stays this app's icon system elsewhere.</p>
                 <div style={ROW_STYLE}>
                     <ThemeToggle />
                     <span style={{ fontSize: "12px", color: "var(--md-sys-color-on-surface-variant)" }}>
@@ -180,7 +178,7 @@ export default function DesignSystemPage() {
                     <span className="badge-solid badge-solid-error badge-solid-xs">Solid error</span>
                 </div>
                 <p style={{ margin: "8px 0", fontSize: "13px", color: "var(--md-sys-color-on-surface-variant)" }}>
-                    Two pill sizes: status (12px text) and small (11.2px, the floor for any text in a pill).
+                    Two pill sizes: status (10.6px text) and small (9.9px, the floor for any text in a pill).
                 </p>
                 <div style={ROW_STYLE}>
                     <span className="badge badge-success">Status</span>

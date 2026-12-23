@@ -23,20 +23,20 @@ requests>=2.34.2,<3
 urllib3>=2.8.0,<3
 
 # SQLAlchemy Core builds every query the site stores make (src/site_data/
-# tables.py), whichever database or file backs them. Its Postgres driver is in
-# requirements-estate.txt: only the estate's shared database needs it.
+# tables.py), whichever database or file backs them. The public edition keeps
+# its data in files, so no database driver is listed here.
 sqlalchemy>=2.1.6,<3
 
 # Serializes every change to config/admin_data.json across threads and across
 # processes -- the backend, a deploy's `manage.py check`, the health dashboard
 # (src/config/admin_data_updates.py). Was only present as another package's
 # dependency.
-filelock>=4.2.4,<5
+filelock>=4.3.0,<5
 
 # DNS lookups behind src/health/dns_check.py. A stdlib resolver can only
 # answer "what address", and the record this check exists to find is a CNAME
 # whose target no longer exists -- which needs the record type itself.
-dnspython>=2.9.0,<3
+dnspython>=2.9.2,<3
 
 # Imported lazily, inside the functions that need them, so the test suite runs
 # without either. Both are required for the features themselves: screenshot
@@ -45,6 +45,5 @@ playwright==1.64.1
 pillow>=13.0.0,<14
 
 # Not listed: sturdykit, which runs every subprocess without a console window
-# on Windows (src/execution/, src/api/ensure_running.py). The public export
-# carries it as source beside src/ (src/public_export/vendored.py), and the
-# estate edition installs it with requirements-estate.txt.
+# on Windows (src/execution/, src/api/ensure_running.py). It ships as
+# source, in the sturdykit/ folder beside src/.

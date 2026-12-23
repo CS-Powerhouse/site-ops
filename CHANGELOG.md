@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.1.3 - early preview
+
+- **What changed**, a new panel on Site Cards: the problems that appeared in
+  the last two days come first, older ones are folded away with their age, and
+  each links to the check that found it. The page opens by saying how many
+  sites have a problem.
+- Health checks no longer load Google's ads, so a check never counts as an ad
+  view on a site that shows them.
+- A check's report shows the response code, the time it took and the error
+  count above its screenshots, and a site's page shows its recent checks above
+  its settings.
+- When the browser that loads your pages will not start, the report says so in
+  one line.
+- A check that could not take its pictures no longer makes the dashboard ask for
+  them and log an error for each one.
+- The DNS library is raised to a version that fixes a known fault: a hostile
+  reply could use a lot of memory and processor time.
+- Wide tables stack into one column on a phone.
+- Each Admin tab has its own address, so Back and a bookmark return to it.
+  "Configuration Backups" is now "Backups" and "Admin Notes" is "Notes".
+- The connection note after a failed check says only what was measured.
+- When a program Site Ops started runs out of time, the programs it started are
+  stopped too.
+- The design-system page, a catalog for developers, is off unless
+  `DESIGN_SYSTEM_PAGE=on` is set in `config/.env`.
+- You can go back to 0.1.2 and keep your sites, history and settings. The
+  README says how, and how to check a download and back up.
+
 ## 0.1.2 - early preview
 
 - Comparing a site's preview copy with its live copy no longer stalls on a

@@ -7,8 +7,7 @@ plus the one thing the copies could not know: whether the job needs the estate.
 An estate-only job reads or writes something a stranger's machine does not have
 (the shared database, a checkout of the deploy tool, the per-site portal service, this
 checkout's own git history), so the public edition declines it rather than
-starting a loop whose every pass can only fail (`docs/active/public-edition.md`,
-Phase 2).
+starting a loop whose every pass can only fail.
 
 A declined job says why in its `state()`, which `/api/system/status` shows, so
 a job that is not running is never a quiet one.

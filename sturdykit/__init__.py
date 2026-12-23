@@ -5,4 +5,4 @@ Standard library only. Import the module you need (`from sturdykit import quiet`
 nothing is re-exported here, so importing one module never loads the others.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

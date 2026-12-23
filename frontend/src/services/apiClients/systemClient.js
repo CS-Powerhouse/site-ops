@@ -12,6 +12,10 @@ export class SystemClient extends ApiArea {
         return this.http.request("/api/system/csp-browser-status");
     }
 
+    getOpenProblems() {
+        return this.http.request("/api/system/open-problems");
+    }
+
     getEdition() {
         return this.http.request("/api/system/edition");
     }

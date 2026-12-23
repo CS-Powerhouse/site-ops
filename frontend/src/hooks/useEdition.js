@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import api from "../services/api";
 
 /** What is offered until the backend answers, and if it never does: static sites only. */
-const STATIC_ONLY = Object.freeze({ edition: null, site_kinds: ["static"] });
+const STATIC_ONLY = Object.freeze({ edition: null, site_kinds: ["static"], process_view: null });
 
 // One request per page load: the edition cannot change while the backend runs.
 let pending = null;

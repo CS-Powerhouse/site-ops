@@ -1,17 +1,16 @@
 // The navigation tabs.
 // Loaded by index.scss in source order -- moving it moves its place in the cascade.
+@use 'tokens' as *;
 
 /* Material Design 3 Navigation Tabs */
 .md-tabs {
     display: flex;
+    // Never scrolls sideways: a tab off the edge is a question nobody sees.
+    flex-wrap: wrap;
     gap: 0.5rem;
     border-bottom: 2px solid var(--md-sys-color-surface-variant);
     margin-bottom: 1.5rem;
     padding-bottom: 0;
-    // Scroll sideways on a narrow screen, never up and down: a vertical
-    // scrollbar used to sit beside the tabs at every width.
-    overflow-x: auto;
-    overflow-y: hidden;
 }
 
 .md-tab {
@@ -44,4 +43,15 @@
 
 .md-tab .material-symbols-outlined {
     font-size: 1.2rem;
+}
+
+// At phone width the icons go, so the longest strip (Admin) fits in two rows.
+@media (max-width: 640px) {
+    .md-tab {
+        padding: $space-3 $space-2;
+    }
+
+    .md-tab .material-symbols-outlined {
+        display: none;
+    }
 }

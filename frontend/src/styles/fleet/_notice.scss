@@ -1,4 +1,4 @@
-// The dashboard notices above Site Cards (CspBrowserCheck.jsx).
+// The dashboard notices above Site Cards (OpenProblems.jsx, CspBrowserCheck.jsx).
 
 @use '../tokens' as *;
 
@@ -67,9 +67,28 @@
     th { background: var(--md-sys-color-surface-container); }
 }
 
+// What changed (OpenProblems.jsx): the site and age stay on one line, the problem takes the rest. Where the box is
+// narrow it stacks (_stack-table.scss).
+.problem-table {
+    td:first-child { overflow-wrap: anywhere; }
+    th:not(:first-child), td:not(:first-child) { white-space: nowrap; }
+    a { color: var(--md-sys-color-primary); }
+}
+
+.problem-group-title { font-weight: $font-weight-semibold; }
+
+.problem-fold {
+    margin-top: $space-2;
+
+    summary {
+        cursor: pointer;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+}
+
 .notice-table-sub {
     font-family: $font-family-mono;
-    font-size: $pill-font-min;
+    font-size: $text-font-min;
     color: var(--md-sys-color-outline);
 }
 

@@ -46,6 +46,8 @@
 
 .admin-section-header {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid var(--md-sys-color-outline-variant);
@@ -63,6 +65,7 @@
 
 .admin-section-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.75rem;
 }
 
@@ -97,41 +100,28 @@
     border-radius: $radius-container;
 }
 
-.admin-list,
 .backup-list {
     display: flex;
     flex-direction: column;
     gap: 0;
 }
 
-.admin-item,
 .backup-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.75rem 1rem;
+    padding: $space-3 $space-4;
     border-radius: $radius-container;
     @include striped-rows;
 }
 
-.admin-item-meta,
-.backup-item-meta {
-    min-width: 0;
-}
-
-.admin-item-meta strong,
-.backup-item-meta strong {
-    display: block;
-}
-
-.admin-item-meta span,
-.backup-item-meta span {
-    font-size: 0.75rem;
-    color: var(--md-sys-color-outline);
+.admin-col-number {
+    white-space: nowrap;
 }
 
 .backup-item-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
 }
 
@@ -212,6 +202,27 @@
 .profile-icon-button--danger {
     color: var(--md-sys-color-error);
     border-color: var(--md-sys-color-outline-variant);
+}
+
+// Side by side needs room for both; on a phone the list takes the full width.
+@media (max-width: 640px) {
+    .admin-profiles-grid {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .profile-card-title {
+        white-space: normal;
+    }
+
+    .profile-card-copy {
+        overflow-wrap: anywhere;
+    }
+
+    .admin-panel-divider {
+        border-right: none;
+        padding-right: 0;
+    }
 }
 
 .admin-form {

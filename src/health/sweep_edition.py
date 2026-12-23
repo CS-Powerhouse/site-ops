@@ -7,7 +7,7 @@ that needs the relay's trust secret) and the reCAPTCHA its form manifest
 declares. On a stranger's machine none of those is there, so each could only
 answer `skipped` or `not_applicable`. The public edition leaves them out of the
 run: their keys are absent from the report, and their graders read None, which
-grades to nothing (`docs/active/public-edition.md`, Phase 2).
+grades to nothing.
 
 The site-fact checks make the same choice in `site_facts.py`, and the named
 checks of `manage.py check` in `single.ESTATE_ONLY_CHECKS`.

@@ -5,7 +5,7 @@ An edition's adapter table (`src/cli/verb_editions.py`, `src/api/background_jobs
 than the public edition. The hook imports its module only when it is called,
 so a static walk of the public edition's imports
 (`src/public_export/import_closure.py`) never reaches that module, and the
-public export leaves it out (`docs/active/public-edition.md`, Phase 4).
+public export leaves it out.
 """
 from __future__ import annotations
 

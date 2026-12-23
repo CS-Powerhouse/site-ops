@@ -6,7 +6,7 @@ reCAPTCHA its form manifest declares and the delivery canary that needs its
 relay's trust secret -- and every site-fact check reads an estate record
 (`site_facts.py`). The estate edition builds them in `estate_checks.py`, loaded
 by name through an `EstateHook`, so the public edition never imports them and
-the public export leaves them out (`docs/active/public-edition.md`, Phase 4).
+the public export leaves them out.
 
 The public edition gets `EditionChecks()`: each check None, which the manager
 already reads as "this site does not run it", and no fact checks. The sweep

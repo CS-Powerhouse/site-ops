@@ -243,7 +243,7 @@ class Gate(Protocol):
 
 class NoTestSuiteGate:
     """The public edition's gate. Its exported tree ships without `tests/`, so
-    there is no tier to run; refusing would stop a buyer's backend from ever
+    there is no tier to run; refusing would stop that backend from ever
     starting, and running nothing is not a pass to report as one."""
 
     SUMMARY = "the public edition ships without its test suite, so nothing was run"

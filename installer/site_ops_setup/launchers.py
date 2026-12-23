@@ -87,8 +87,12 @@ class Launchers:
         return written
 
     def _windows_desktop(self) -> Path:
-        """Where the optional desktop shortcut goes, and so where the uninstaller looks for it."""
-        return self._desktop_dir or windows_desktop_folder() or Path.home() / "Desktop"
+        """Where the optional desktop shortcut goes, and so where the uninstaller looks for it.
+
+        `SITE_OPS_DESKTOP_DIR` names another folder, for a trial install that must leave the real desktop alone.
+        """
+        named = os.environ.get("SITE_OPS_DESKTOP_DIR")
+        return self._desktop_dir or (Path(named) if named else None) or windows_desktop_folder() or Path.home() / "Desktop"
 
     def _windows_menu(self) -> Path:
         programs = Path(os.environ.get("APPDATA", str(Path.home()))) / "Microsoft" / "Windows" / "Start Menu" / "Programs"

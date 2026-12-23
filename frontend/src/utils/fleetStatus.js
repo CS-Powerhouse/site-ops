@@ -305,6 +305,8 @@ export function deriveFleetState(site) {
         reasons,
         probeError: vitals.probe_error || null,
         checkId: summary?.id || null,
+        // A check whose browser failed part-way stored no picture, so none is asked for.
+        hasScreenshots: Boolean(vitals.has_screenshots),
         checkedAgo: getHealthCheckedAgo(summary),
         checkedAt: formatDateTime(summary?.timestamp, ""),
         daysSinceCheck: getDaysSinceHealthCheck(summary),
@@ -325,6 +327,18 @@ export function summariseFleet(states) {
         wordpress: states.filter((s) => s.kind === "wordpress").length,
         static: states.filter((s) => s.kind === "static").length,
     };
+}
+
+/** The Site Cards opening line's numbers: how many sites, and only the counts that are not zero. */
+export function describeFleet(sites) {
+    const counts = summariseFleet((sites || []).map(deriveFleetState));
+    const troubled = counts.critical + counts.degraded + counts.notice;
+    const facts = [plural(counts.total, "site")];
+    if (troubled > 0) facts.push(`${troubled} with a problem`);
+    if (counts.unknown > 0) facts.push(`${counts.unknown} not checked`);
+    if (counts.stale > 0) facts.push(`${plural(counts.stale, "check")} out of date`);
+    if (counts.total > 0 && troubled + counts.unknown + counts.stale === 0) facts.push("all healthy");
+    return facts.join(" · ");
 }
 
 const worstFirst = (a, b) => a.rank - b.rank || a.name.localeCompare(b.name);

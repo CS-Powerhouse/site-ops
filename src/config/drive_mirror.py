@@ -19,8 +19,7 @@ wins when it is set.
 **Which edition looks for the synced root.** The estate does, through
 `estate_drive.py`, reached by name. The public edition has no Hub path file to
 find one from, so it copies off-machine only to the folder
-`GOOGLE_DRIVE_BACKUP_PATH` names, and otherwise says that none is set
-(`docs/active/public-edition.md`, Phase 3, slice E).
+`GOOGLE_DRIVE_BACKUP_PATH` names, and otherwise says that none is set.
 
 What this module does not answer: whether a backup is due, and what goes into
 the archive. Those are `settings_backup.py` and `system_backup.py`.

@@ -41,22 +41,16 @@
    work displacing the view the work was for. It scrolls within a fixed budget
    instead: still readable, never the tallest thing on screen.
 
-   Three columns on desktop/tablet: a banner is a short status line, not
-   content that needs the full page width, and a grid with fixed columns
-   packs new banners in left-to-right rather than each one claiming a row
-   to itself. Below 640px there isn't room for three, so it drops back to
-   one column (a banner's own width already stacks it top-to-bottom). */
+   Banners sit side by side where there is room for more than one, so a new
+   one does not claim a row to itself. */
 .top-status-list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    // As many columns as the banners have room for: one banner takes the whole width.
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
     gap: 0.35rem;
     max-height: 132px;
     overflow-y: auto;
     padding-right: 0.2rem;
-
-    @media (max-width: 640px) {
-        grid-template-columns: 1fr;
-    }
 }
 
 .top-status-banner {

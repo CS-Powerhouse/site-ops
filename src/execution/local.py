@@ -171,8 +171,7 @@ class LocalExecutor(BaseExecutor):
                 success=(process.returncode == 0)
             )
         except subprocess.TimeoutExpired:
-            process.kill()
-            process.communicate()  # reap it and close its pipes, as Python's documentation says to after a timeout
+            quiet.stop_and_collect(process)
             return CommandResult(
                 exit_code=-1,
                 stdout="",

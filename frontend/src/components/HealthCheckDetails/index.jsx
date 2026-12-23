@@ -18,6 +18,7 @@ import { UncommittedWorkSection } from "./UncommittedWorkSection";
 import { loadHealthReport } from "./reportLoader";
 import { ReportSection } from "./ReportSection";
 import { hasProblem, orderProblemsFirst } from "./reportSections";
+import ReportMetrics from "./ReportMetrics";
 
 const DEFAULT_DIFF_REASON = "Accepted design update";
 
@@ -277,6 +278,8 @@ export default function HealthCheckDetails({ siteName, healthCheckId, onBack }) 
                 )}
             </div>
 
+            <ReportMetrics http={http} activeErrorCount={activeErrorCount} ignoredErrorCount={ignoredErrorCount} />
+
             {/* Only screenshots that exist: two empty frames saying "No
                 screenshot available" took a screen of their own (review 3.J). */}
             {(desktopImgUrl || mobileImgUrl) && (
@@ -387,44 +390,6 @@ export default function HealthCheckDetails({ siteName, healthCheckId, onBack }) 
                     </div>
                 </div>
             )}
-
-            <div id="httpMetricsCard" className="md-card hcd-metrics-grid">
-                <div>
-                    <div className="hcd-metric-label">HTTP Response Code</div>
-                    {/* No reading is muted, not red: "N/A" used to take the
-                        failure colour because undefined <= 302 is false. A 0
-                        is a real result -- nothing answered -- so it stays red. */}
-                    <div className={`hcd-metric-value ${
-                        http.status_code == null
-                            ? "hcd-metric-value--muted"
-                            : http.status_code > 0 && http.status_code <= 302
-                                ? "hcd-metric-value--good"
-                                : "hcd-metric-value--bad"
-                    }`}>
-                        {http.status_code == null ? "N/A" : http.status_code === 0 ? "No response" : http.status_code}
-                    </div>
-                </div>
-                <div>
-                    <div className="hcd-metric-label">Response Time</div>
-                    <div className="hcd-metric-value">
-                        {http.response_time_ms ? `${http.response_time_ms} ms` : "N/A"}
-                    </div>
-                </div>
-                <div>
-                    <div className="hcd-metric-label">Active Errors</div>
-                    <div className={`hcd-metric-value ${activeErrorCount > 0 ? "hcd-metric-value--bad" : "hcd-metric-value--good"}`}>
-                        {activeErrorCount}
-                    </div>
-                </div>
-                {ignoredErrorCount > 0 && (
-                    <div>
-                        <div className="hcd-metric-label">Ignored / Accepted</div>
-                        <div className="hcd-metric-value hcd-metric-value--muted">
-                            {ignoredErrorCount}
-                        </div>
-                    </div>
-                )}
-            </div>
 
             {orderProblemsFirst(sections).map(({ key, id, title, problem, body }) => (
                 <ReportSection key={key} id={id} title={title} problem={problem}>{body}</ReportSection>

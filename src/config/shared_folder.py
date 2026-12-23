@@ -4,9 +4,8 @@ The estate publishes into a shared data folder that its other apps read,
 behind a guard that refuses to publish a fixture site list over the real one
 (`estate_shared_folder.py`, estate-only, reached by name).
 The public edition has no such readers: its folder is one of its own that
-nothing reads, and every write there is refused, so a buyer's machine never
-gains files only the estate's apps would read (`docs/active/public-edition.md`,
-Phase 3, slice E).
+nothing reads, and every write there is refused, so that machine never
+gains files only the estate's apps would read.
 
 Both answers are chosen at each call, so a test can set the edition.
 """

@@ -32,7 +32,7 @@ WHERE THE REGISTRY IS READ FROM IS THE EDITION'S. The estate reads the Hub's
 published files (`estate_registry.py`, reached by name); the public edition has
 no registry at all (`NoRegistry`), which is the same answer as an unreadable
 one: no aliases, no annotation, and no checkout placed, so the checks that read
-a site's checkout skip (`docs/active/public-edition.md`, Phase 3, slice D).
+a site's checkout skip.
 """
 
 from __future__ import annotations
